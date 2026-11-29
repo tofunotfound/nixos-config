@@ -12,7 +12,6 @@
     ./syncthing
     ./unclutter
     ./rofi
-    ./sxhkd
     ./nvim
     ./nixpkgs
     ./dunst

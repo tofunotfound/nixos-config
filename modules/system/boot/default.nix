@@ -17,7 +17,7 @@ in
       { loader.systemd-boot.enable = true;
         loader.efi.canTouchEfiVariables = true;
         kernelPackages = pkgs.linuxPackages_latest;
-        kernelParams = [ "mem_sleep_defaul=deep" ];
+        kernelParams = [ "mem_sleep_default=deep" ];
       };
     })
 

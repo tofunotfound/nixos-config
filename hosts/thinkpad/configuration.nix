@@ -4,6 +4,8 @@
 
   networking.hostName = "laptop";
 
+  system.stateVersion = "26.05";
+
   time.timeZone = "Europe/Minsk";
   i18n.defaultLocale = "ru_RU.UTF-8";
 

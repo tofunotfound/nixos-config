@@ -7,7 +7,7 @@ in
 {
 
   options.myHomeModules.terminal.default = lib.mkOption
-  { type = lib.types.enum [ "alacritty" "kitty" ];
+  { type = lib.types.enum [ "null" "alacritty" "kitty" ];
     default = "null";
   };
 

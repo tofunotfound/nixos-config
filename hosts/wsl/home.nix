@@ -21,8 +21,7 @@
     };
 
     services =
-    { sxhkd.enable = false;
-      syncthing.enable = false;
+    { syncthing.enable = false;
       unclutter.enable = false;
       warpd.enable = false;
     };

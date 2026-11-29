@@ -7,15 +7,7 @@ in
 
 {
 
-  imports =
-  [ ./blocklets/battery
-    ./blocklets/cpu_stat
-    ./blocklets/disk
-    ./blocklets/memory
-    ./blocklets/time
-    ./blocklets/volume
-    ./blocklets/wifi
-  ];
+  imports = [ ./blocklets ];
 
   options.myHomeModules.desktop.i3blocks.enable = lib.mkEnableOption "enable i3blocks";
 

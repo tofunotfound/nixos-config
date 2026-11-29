@@ -6,11 +6,7 @@ in
 
 {
 
-  imports =
-  [ ./scripts/battery
-    ./scripts/brightness
-    ./scripts/volume
-  ];
+  imports = [ ./scripts ];
 
   options.myHomeModules.desktop.dunst.enable = lib.mkEnableOption "enable dunst";
 
