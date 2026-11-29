@@ -97,11 +97,3 @@ if [[ -n "$message" ]]; then
     dunstify "${notify_args[@]}" || true
   fi
 fi
-
-if [[ -z "${LIVE_VOLUME:-}" ]]; then
-  if wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q "MUTED"; then
-    brightnessctl --device="platform::mute" set 1 >/dev/null 2>&1 || true
-  else
-    brightnessctl --device="platform::mute" set 0 >/dev/null 2>&1 || true
-  fi
-fi

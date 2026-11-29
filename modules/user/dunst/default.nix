@@ -26,30 +26,6 @@ in
         };
       };
     };
-
-    systemd.user.services.low-battery =
-    { Unit =
-      { Description = "Low battery notification";
-      };
-      Service =
-      { Type = "oneshot";
-        ExecStart = "${config.xdg.configHome}/dunst/scripts/battery";
-      };
-    };
-
-    systemd.user.timers.low-battery =
-    { Unit =
-      { Description = "Check battery level";
-      };
-      Timer =
-      { OnBootSec = "1min";
-        OnUnitActiveSec = "1min";
-        AccuracySec = "1s";
-      };
-      Install =
-      { WantedBy = [ "timers.target" ];
-      };
-    };
   };
 
 }

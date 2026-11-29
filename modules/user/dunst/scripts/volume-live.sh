@@ -40,7 +40,7 @@ stop
 (
   trap 'close_notification; rm -f "$pid_file"; exit 0' INT TERM
   while :; do
-    id=$(PRINT_ID=1 LIVE_VOLUME=1 "$script" 2>/dev/null || true)
+    id=$(PRINT_ID=1 "$script" 2>/dev/null || true)
     if [[ "$id" =~ ^[0-9]+$ ]]; then
       printf '%s\n' "$id" > "$id_file"
     fi

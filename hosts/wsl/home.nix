@@ -26,6 +26,10 @@
       warpd.enable = false;
     };
 
+    systemd =
+    { enable = false;
+    };
+
     apps =
     { firefox.enable = false;
 

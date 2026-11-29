@@ -15,6 +15,7 @@
     ./nvim
     ./nixpkgs
     ./dunst
+    ./systemd
     ./packages
     ./firefox
     ./theme

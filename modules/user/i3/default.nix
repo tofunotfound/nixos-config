@@ -23,6 +23,8 @@ in
 
           window.titlebar = false;
 
+          defaultWorkspace = "workspace number 1";
+
           keybindings =
           { "${mod}+h" = "focus left";
             "${mod}+j" = "focus down";
@@ -71,10 +73,11 @@ in
             "${mod}+Shift+e" = "exec i3-nagbar -t \"Warning\" -m \"EXIT??\" -B \"Yes\" \"i3-msg exit\"}";
 
             "${mod} + comma" = "exec rofi -show drun -show-icons";
-            "${mod} + o" = "exec ~/.config/rofi/scripts/calendar.sh";
+            "${mod} + o" = "exec ~/.config/rofi/scripts/calendar";
             "${mod} + b" = "exec FORCE_BATTERY=1 ~/.config/dunst/scripts/battery";
 
-            "Print" = "exec bash -c 'maim -s | xclip -selection clipboard -t image/png'";
+            "Print" = "exec bash -c 'mkdir -p ~/media/screenshots && maim -s -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
+            "Shift+Print" = "exec bash -c 'mkdir -p ~/media/screenshots && maim -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
 
             "${mod}+x" = "exec warpd --hint";
             "${mod}+c" = "exec warpd --normal";
@@ -140,13 +143,13 @@ in
                 cfg = config.lib.stylix.colors.withHashtag;
               in
 
-            { background = cfg.base00;
+            { background = cfg.base01;
               statusline = cfg.base05;
               separator = cfg.base03;
 
               focusedWorkspace = {
                 border = cfg.base0D;
-                background = cfg.base02;
+                background = cfg.base01;
                 text = cfg.base07;
               };
               activeWorkspace = {
@@ -155,8 +158,8 @@ in
                 text = cfg.base05;
               };
               inactiveWorkspace = {
-                border = cfg.base00;
-                background = cfg.base00;
+                border = cfg.base01;
+                background = cfg.base01;
                 text = cfg.base04;
               };
               urgentWorkspace = {

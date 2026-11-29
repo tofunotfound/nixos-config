@@ -13,9 +13,9 @@ in
     { enable = true;
 
       base16Scheme =
-      { base00 = "0d0910";
-        base01 = "171021";
-        base02 = "241733";
+      { base00 = "000000";
+        base01 = "181122";
+        base02 = "261a34";
         base03 = "4a3a5c";
         base04 = "7a6690";
         base05 = "e6d9f2";
