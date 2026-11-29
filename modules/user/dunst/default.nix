@@ -10,7 +10,6 @@ in
   [ ./scripts/battery
     ./scripts/brightness
     ./scripts/volume
-    ./scripts/watch
   ];
 
   options.myHomeModules.desktop.dunst.enable = lib.mkEnableOption "enable dunst";
