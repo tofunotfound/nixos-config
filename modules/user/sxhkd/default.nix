@@ -13,11 +13,11 @@ in
     { enable = true;
 
       keybindings =
-      { "XF86Audio{Raise,Lower}Volume" = "wpctl set-volume @DEFAULT_SINK@ {5%+,5%-} && pkill -RTMIN+10 i3blocks";
-        "XF86AudioMute" = "wpctl set-mute @DEFAULT_SINK@ toggle && pkill -RTMIN+10 i3blocks";
-        "XF86AudioMicMute" = "wpctl set-mute @DEFAULT_SOURCE@ toggle && pkill -RTMIN+10 i3blocks";
-        "XF86MonBrightness{Up,Down}" = "brightnessctl set {+5%,5%-}";
-        "XF86Display" = "sh -c '[ \"$(brightnessctl get)\" -gt 0 ] && brightnessctl get > /tmp/brightness_back && brightnessctl set 0 || brightnessctl set \"$(cat /tmp/brightness_back)\"'";
+      { "XF86Audio{Raise,Lower}Volume" = "wpctl set-volume @DEFAULT_SINK@ {5%+,5%-} && pkill -RTMIN+10 i3blocks && ~/.config/dunst/scripts/volume";
+        "XF86AudioMute" = "wpctl set-mute @DEFAULT_SINK@ toggle && pkill -RTMIN+10 i3blocks && ~/.config/dunst/scripts/volume";
+        "XF86AudioMicMute" = "wpctl set-mute @DEFAULT_SOURCE@ toggle && pkill -RTMIN+10 i3blocks && ~/.config/dunst/scripts/volume mic";
+        "XF86MonBrightness{Up,Down}" = "brightnessctl set {+5%,5%-} && ~/.config/dunst/scripts/brightness";
+        "XF86Display" = "sh -c '[ \"$(brightnessctl get)\" -gt 0 ] && brightnessctl get > /tmp/brightness_back && brightnessctl set 0 || brightnessctl set \"$(cat /tmp/brightness_back)\"' && ~/.config/dunst/scripts/brightness";
         "XF86Audio{Next,Prev,Play}" = "playerctl {next,previous,play-pause}";
 
         "super + {_,shift} + {h,j,k,l}" = "i3-msg {focus,move}{left,down,up,right}";
@@ -30,6 +30,7 @@ in
         "super + comma" = "rofi -show drun -show-icons";
         "super + p" = "~/.config/rofi/scripts/player.sh";
         "super + o" = "~/.config/rofi/scripts/calendar.sh";
+        "super + b" = "FORCE_BATTERY=1 ~/.config/dunst/scripts/battery";
 
         "Print" = "bash -c 'maim -s | xclip -selection clipboard -t image/png'";
 

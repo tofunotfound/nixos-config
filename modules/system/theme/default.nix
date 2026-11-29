@@ -13,21 +13,21 @@ in
     { enable = true;
 
       base16Scheme =
-      { base00 = "000000";
-        base01 = "0c0c0e";
-        base02 = "18181c";
-        base03 = "4c4c57";
-        base04 = "71717a";
-        base05 = "d4d4d8";
-        base06 = "e4e4e7";
-        base07 = "ffffff";
-        base08 = "f87171";
-        base09 = "fb923c";
-        base0A = "facc15";
-        base0B = "a78bfa";
-        base0C = "22d3ee";
-        base0D = "526480";
-        base0E = "c084fc";
+      { base00 = "0d0910";
+        base01 = "171021";
+        base02 = "241733";
+        base03 = "4a3a5c";
+        base04 = "7a6690";
+        base05 = "e6d9f2";
+        base06 = "f2e8fa";
+        base07 = "fdf6ff";
+        base08 = "ff7eb6";
+        base09 = "ff9ecd";
+        base0A = "f5b8e0";
+        base0B = "c4a0ff";
+        base0C = "d8b4fe";
+        base0D = "a78bfa";
+        base0E = "e879f9";
         base0F = "f472b6";
       };
 
