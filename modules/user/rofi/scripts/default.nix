@@ -1,11 +1,16 @@
 { config, lib, ... }:
 
+let
+  cfg = config.userSettings.rofi;
+in
+
 {
 
-  xdg.configFile = lib.mkIf config.myHomeModules.desktop.rofi.enable
-  { "rofi/scripts/calendar" =
-    { executable = true;
-
+  xdg.configFile = lib.mkIf cfg.enable
+  {
+    "rofi/scripts/calendar" =
+    {
+      executable = true;
       source = ./calendar.sh;
     };
   };

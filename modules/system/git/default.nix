@@ -1,25 +1,21 @@
 { config, lib, ... }:
 
-let
-  cfg = config.myModules.packages.git;
-in
-
 {
- 
-  options.myModules.packages.git.enable = lib.mkEnableOption "enable git";
-
-  config = lib.mkIf cfg.enable {
+  config =
+  {
     programs.git =
-    { enable = true;
+    {
+      enable = true;
 
       config =
-      { user =
-        { name = "tofunotfound";
+      {
+        user =
+        {
+          name = "tofunotfound";
           email = "tofunotfound@gmail.com";
         };
         init.defaultBranch = "main";
       };
     };
   };
-
 }

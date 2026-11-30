@@ -1,25 +1,28 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.myHomeModules.terminal.nvim;
+  cfg = config.userSettings.nvim;
 in
 
 {
-
-  options.myHomeModules.terminal.nvim.enable = lib.mkEnableOption "nvim settings";
+  options.userSettings.nvim.enable = lib.mkEnableOption "nvim settings";
 
   config = lib.mkIf cfg.enable
-  { home.packages = with pkgs;
-    [ ripgrep
+  {
+    home.packages = with pkgs;
+    [
+      ripgrep
       fd
       zk
     ];
 
     programs.neovim =
-    { enable = true;
+    {
+      enable = true;
 
       plugins = with pkgs.vimPlugins;
-      [ telescope-nvim
+      [
+        telescope-nvim
         render-markdown-nvim
         nvim-web-devicons
         blink-cmp
@@ -30,7 +33,8 @@ in
       ];
 
       initLua =
-      ''vim.opt.linebreak = true
+      ''
+        vim.opt.linebreak = true
 
         vim.opt.number = true
         vim.opt.relativenumber = true
@@ -94,5 +98,4 @@ in
       '';
     };
   };
-
 }

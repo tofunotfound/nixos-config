@@ -1,6 +1,6 @@
 {
 
-  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, nixos-wsl, tele-client, stylix, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, nixos-wsl, stylix, tele-client, ... }@inputs:
 
     let
       commonModules =
@@ -13,7 +13,7 @@
     in
 
     { nixosConfigurations =
-      { laptop = nixpkgs.lib.nixosSystem
+      { thinkpad = nixpkgs.lib.nixosSystem
         { system = "x86_64-linux";
           modules = commonModules ++
           [ ./hosts/thinkpad
@@ -30,7 +30,7 @@
       };
     };
 
-  inputs = 
+  inputs =
     { nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
       nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
 

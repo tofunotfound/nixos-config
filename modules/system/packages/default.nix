@@ -1,33 +1,33 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.myModules;
+  cfg = config.systemSettings;
 in
 
 {
- 
-  options.myModules.system.settings.default.enable = lib.mkEnableOption "default nix.settings";
-
-  options.myModules.packages.default.enable = lib.mkEnableOption "enable default pkgs";
-  options.myModules.hardware.brightnessctl.enable = lib.mkEnableOption "enable brightnessctl";
+  options.systemSettings.brightnessctl.enable = lib.mkEnableOption "enable brightnessctl";
+  options.systemSettings.default.enable = lib.mkEnableOption "enable default nix settings";
 
   config = lib.mkMerge
-  [ (lib.mkIf cfg.packages.default.enable
-    { environment.systemPackages = with pkgs;
-      [ neovim
+  [
+    {
+      documentation.nixos.enable = false;
+      nix.settings.experimental-features = [ "nix-command" "flakes" ];
+      nixpkgs.config.allowUnfree = true;
+
+      programs.fish.enable = true;
+      environment.systemPackages = with pkgs;
+      [
+        home-manager
+        neovim
         p7zip
         btop
         git
       ];
-
       environment.variables.EDITOR = "nvim";
-    })
+    }
 
-    (lib.mkIf cfg.hardware.brightnessctl.enable
-    { environment.systemPackages = [ pkgs.brightnessctl ];
-    })
-
-    (lib.mkIf config.myModules.system.settings.default.enable
+    (lib.mkIf cfg.default.enable
     { nix.settings =
       { max-jobs = "auto";
         cores = 0;
@@ -47,11 +47,8 @@ in
       };
     })
 
-    { documentation.nixos.enable = false;
-      environment.systemPackages = [ pkgs.home-manager ];
-      nix.settings.experimental-features = [ "nix-command" "flakes" ];
-      nixpkgs.config.allowUnfree = true;
-    }
+    (lib.mkIf cfg.brightnessctl.enable
+    { environment.systemPackages = [ pkgs.brightnessctl ];
+    })
   ];
-
 }

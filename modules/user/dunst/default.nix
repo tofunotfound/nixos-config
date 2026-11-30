@@ -1,23 +1,26 @@
 { config, lib, ... }:
 
 let
-  cfg = config.myHomeModules.desktop.dunst;
+  cfg = config.userSettings.dunst;
 in
 
 {
-
   imports = [ ./scripts ];
 
-  options.myHomeModules.desktop.dunst.enable = lib.mkEnableOption "enable dunst";
+  options.userSettings.dunst.enable = lib.mkEnableOption "enable dunst";
 
   config = lib.mkIf cfg.enable
-  { services.dunst =
-    { enable = true;
+  {
+    services.dunst =
+    {
+      enable = true;
 
       settings =
-      { global =
-        { origin = "bottom-right";
-          offset = "10x30";
+      {
+        global =
+        {
+          origin = "bottom-right";
+          offset = "10x50";
           width = 300;
           height = 100;
           frame_width = 1;
@@ -27,5 +30,4 @@ in
       };
     };
   };
-
 }

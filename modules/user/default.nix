@@ -4,7 +4,6 @@
 
   imports =
   [ ./terminal
-    ./xresources
     ./fastfetch
     ./fish
     ./i3

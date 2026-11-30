@@ -1,22 +1,26 @@
 { config, lib, ... }:
 
 let
-  cfg = config.myHomeModules.terminal.fastfetch;
+  cfg = config.userSettings.fastfetch;
 in
 
 {
-
-  options.myHomeModules.terminal.fastfetch.enable = lib.mkEnableOption "enable fastfetch";
+  options.userSettings.fastfetch.enable = lib.mkEnableOption "enable fastfetch";
 
   config = lib.mkIf cfg.enable
-  { programs.fastfetch =
-    { enable = true;
+  {
+    programs.fastfetch =
+    {
+      enable = true;
 
       settings =
-      { logo =
-        { source = "NixOS2";
+      {
+        logo =
+        {
+          source = "NixOS2";
           padding =
-          { right = 1;
+          {
+            right = 1;
             left = 1;
           };
           #width = 30;
@@ -26,7 +30,8 @@ in
         display.disableLinewrap = true;
 
         modules =
-        [ #"title"
+        [
+          #"title"
           #"separator"
           "os"
           "host"
@@ -59,5 +64,4 @@ in
       };
     };
   };
-
 }

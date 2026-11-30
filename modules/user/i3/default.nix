@@ -1,17 +1,19 @@
 { config, osConfig, lib, pkgs, ... }:
 
 let
-  cfg = config.myHomeModules.desktop;
+  cfg = config.userSettings.i3;
 in
 
 {
+  options.userSettings.i3.enable = lib.mkEnableOption "enable i3";
 
-  options.myHomeModules.desktop.i3.enable = lib.mkEnableOption "i3 settings";
-
-  config = lib.mkIf cfg.i3.enable
-  { xsession =
-    { windowManager.i3 =
-      { enable = true;
+  config = lib.mkIf cfg.enable
+  {
+    xsession =
+    {
+      windowManager.i3 =
+      {
+        enable = true;
 
         config =
 
@@ -19,14 +21,16 @@ in
             mod = "Mod4";
           in
 
-        { modifier = mod;
+        {
+          modifier = mod;
 
           window.titlebar = false;
 
           defaultWorkspace = "workspace number 1";
 
           keybindings =
-          { "${mod}+h" = "focus left";
+          {
+            "${mod}+h" = "focus left";
             "${mod}+j" = "focus down";
             "${mod}+k" = "focus up";
             "${mod}+l" = "focus right";
@@ -72,7 +76,7 @@ in
             "${mod}+Shift+r" = "restart";
             "${mod}+Shift+e" = "exec i3-nagbar -t \"Warning\" -m \"EXIT??\" -B \"Yes\" \"i3-msg exit\"}";
 
-            "${mod} + comma" = "exec rofi -show drun -show-icons";
+            "${mod} + comma" = "exec rofi -show drun";
             "${mod} + o" = "exec ~/.config/rofi/scripts/calendar";
             "${mod} + b" = "exec FORCE_BATTERY=1 ~/.config/dunst/scripts/battery";
 
@@ -98,13 +102,16 @@ in
           };
 
           keybindings =
-          { "${mod}+r" = ''mode "resize"'';
+          {
+            "${mod}+r" = ''mode "resize"'';
             "${mod}+p" = ''exec ~/.config/dunst/scripts/volume-live start, mode "audio"'';
           };
 
           modes =
-          { resize =
-            { "h" = "resize shrink width 10 px or 10 ppt";
+          {
+            resize =
+            {
+              "h" = "resize shrink width 10 px or 10 ppt";
               "j" = "resize shrink height 10 px or 10 ppt";
               "k" = "resize grow height 10 px or 10 ppt";
               "l" = "resize grow width 10 px or 10 ppt";
@@ -115,7 +122,8 @@ in
             };
 
             audio =
-            { "h" = "exec playerctl previous";
+            {
+              "h" = "exec playerctl previous";
               "j" = "exec wpctl set-volume @DEFAULT_SINK@ 5%- && pkill -RTMIN+10 i3blocks";
               "k" = "exec wpctl set-volume @DEFAULT_SINK@ 5%+ && pkill -RTMIN+10 i3blocks";
               "l" = "exec playerctl next";
@@ -125,53 +133,62 @@ in
               "Return" = ''exec ~/.config/dunst/scripts/volume-live stop, mode "default"'';
               "${mod}+p" = ''exec ~/.config/dunst/scripts/volume-live stop, mode "default"'';
             };
-
           };
 
           bars =
-          [{statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/config";
-            extraConfig = ''
+          [{
+            statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/config";
+            extraConfig =
+            ''
               bindsym button1 nop
               #bindsym button4 nop
               #bindsym button5 nop
             '';
 
-            colors = lib.mkIf osConfig.myModules.desktop.theme.stylix.enable
+            colors = lib.mkIf osConfig.systemSettings.stylix.enable
             (
 
               let
                 cfg = config.lib.stylix.colors.withHashtag;
               in
 
-            { background = cfg.base01;
+            {
+              background = cfg.base01;
               statusline = cfg.base05;
               separator = cfg.base03;
 
-              focusedWorkspace = {
+              focusedWorkspace =
+              {
                 border = cfg.base0D;
                 background = cfg.base01;
                 text = cfg.base07;
               };
-              activeWorkspace = {
+              activeWorkspace =
+              {
                 border = cfg.base03;
                 background = cfg.base01;
                 text = cfg.base05;
               };
-              inactiveWorkspace = {
+              inactiveWorkspace =
+              {
                 border = cfg.base01;
                 background = cfg.base01;
                 text = cfg.base04;
               };
-              urgentWorkspace = {
+              urgentWorkspace =
+              {
                 border = cfg.base08;
                 background = cfg.base08;
                 text = cfg.base00;
               };
             });
+
+            fonts = config.stylix.targets.i3.exportedBarConfig.fonts;
           }];
 
           startup =
-          [ { command = "dex --autostart --environment i3"; notification = false; }
+          [
+            { command = "dex --autostart --environment i3"; notification = false; }
             { command = "setxkbmap -layout 'us,ru' -option 'grp:win_space_toggle'"; always = true; notification = false; }
             { command = "-merge ~/.Xresources"; notification = false; }
           ];
@@ -179,5 +196,4 @@ in
       };
     };
   };
-
 }

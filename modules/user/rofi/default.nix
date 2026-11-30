@@ -1,36 +1,35 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.myHomeModules.desktop;
+  cfg = config.userSettings.rofi;
 in
 
 {
-
-  options.myHomeModules.desktop.rofi.enable = lib.mkEnableOption "enable rofi";
-
-  options.myHomeModules.desktop.rofi.dpi = lib.mkOption
-  { type = lib.types.int;
-    default = 200;
+  options.userSettings.rofi.enable = lib.mkEnableOption "enable rofi";
+  options.userSettings.rofi.dpi = lib.mkOption
+  {
+    type = lib.types.int;
+    default = 196;
   };
 
   imports = [ ./scripts ];
 
-  config = lib.mkIf cfg.rofi.enable {
-    home.packages = with pkgs;
-      [ util-linux ];
+  config = lib.mkIf cfg.enable
+  {
+    home.packages = [ pkgs.util-linux ];
 
     programs.rofi =
-    { enable = true;
+    {
+      enable = true;
 
       settings =
-      { dpi = cfg.rofi.dpi;
+      {
+        dpi = cfg.dpi;
 
         matching = "fuzzy";
         sort = true;
         sorting-method = "fzf";
       };
     };
-
   };
-
 }

@@ -1,17 +1,17 @@
 { osConfig, lib, ... }:
 
 {
-
-  stylix = lib.mkIf osConfig.myModules.desktop.theme.stylix.enable
-  { targets.firefox =
-    { profileNames = [ "default" ];
+  stylix = lib.mkIf osConfig.systemSettings.stylix.enable
+  {
+    targets.firefox =
+    {
+      profileNames = [ "default" ];
       colorTheme.enable = true;
     };
 
-    fonts.sizes.terminal = 11;
-
     targets =
-    { blender.enable = false;
+    {
+      blender.enable = false;
       gnome.enable = false;
       kde.enable = false;
       qt.enable = false;
@@ -24,5 +24,4 @@
       vscode.enable = false;
     };
   };
-
 }

@@ -1,17 +1,17 @@
 { config, lib, ... }:
 
 let
-  cfg = config.myModules.hardware.bluetooth;
+  cfg = config.systemSettings.bluetooth;
 in
 
 {
-
-  options.myModules.hardware.bluetooth.enable = lib.mkEnableOption "enable bluetooth";
+  options.systemSettings.bluetooth.enable = lib.mkEnableOption "enable bluetooth";
 
   config = lib.mkIf cfg.enable
-  { hardware.bluetooth =
-    { enable = true;
+  {
+    hardware.bluetooth =
+    {
+      enable = true;
     };
   };
-
 }

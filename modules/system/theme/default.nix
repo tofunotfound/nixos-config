@@ -1,19 +1,21 @@
 { config, lib, pkgs, inputs, ... }:
 
 let
-  cfg = config.myModules.desktop.theme.stylix;
+  cfg = config.systemSettings.stylix;
 in
 
 {
-
-  options.myModules.desktop.theme.stylix.enable = lib.mkEnableOption "enable stylix";
+  options.systemSettings.stylix.enable = lib.mkEnableOption "enable stylix";
 
   config = lib.mkIf cfg.enable
-  { stylix =
-    { enable = true;
+  {
+    stylix =
+    {
+      enable = true;
 
       base16Scheme =
-      { base00 = "000000";
+      {
+        base00 = "000000";
         base01 = "181122";
         base02 = "261a34";
         base03 = "4a3a5c";
@@ -32,24 +34,36 @@ in
       };
 
       fonts =
-      { monospace =
-        { package = pkgs.nerd-fonts.jetbrains-mono;
+      {
+        sizes =
+        {
+          applications = 15;
+          desktop = 15;
+          popups = 15;
+          terminal = 15;
+        };
+
+        monospace =
+        {
+          package = pkgs.nerd-fonts.jetbrains-mono;
           name = "JetBrainsMono Nerd Font";
         };
         sansSerif =
-        { package = pkgs.nerd-fonts.jetbrains-mono;
+        {
+          package = pkgs.nerd-fonts.jetbrains-mono;
           name = "JetBrainsMono Nerd Font";
         };
         serif =
-        { package = pkgs.nerd-fonts.jetbrains-mono;
+        {
+          package = pkgs.nerd-fonts.jetbrains-mono;
           name = "JetBrainsMono Nerd Font";
         };
         emoji =
-        { package = pkgs.noto-fonts-color-emoji;
+        {
+          package = pkgs.noto-fonts-color-emoji;
           name = "Noto Color Emoji";
         };
       };
     };
   };
-
 }

@@ -6,12 +6,15 @@
   [ ./bluetooth
     ./features
     ./git
-    ./i3
+    ./xserver
     ./packages
     ./pipewire
     ./openssh
     ./boot
     ./theme
+    ./dm
+    ./wm
+    ./bar
   ];
  
 }

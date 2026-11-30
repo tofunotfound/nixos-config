@@ -1,16 +1,17 @@
 { config, lib, ... }:
 
 let
-  cfg = config.myModules.hardware.pipewire;
+  cfg = config.systemSettings.pipewire;
 in
 
 {
-
-  options.myModules.hardware.pipewire.enable = lib.mkEnableOption "enable pipewire";
+  options.systemSettings.pipewire.enable = lib.mkEnableOption "enable pipewire";
 
   config = lib.mkIf cfg.enable
-  { services.pipewire =
-    { enable = true;
+  {
+    services.pipewire =
+    {
+      enable = true;
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
@@ -18,5 +19,4 @@ in
 
     security.rtkit.enable = true;
   };
-
 }
