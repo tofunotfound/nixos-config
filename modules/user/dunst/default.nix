@@ -19,8 +19,8 @@ in
       {
         global =
         {
-          origin = "bottom-right";
-          offset = "10x50";
+          origin = "top-right";
+          offset = "10x10";
           width = 300;
           height = 100;
           frame_width = 1;

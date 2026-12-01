@@ -7,7 +7,7 @@
     ./fastfetch
     ./fish
     ./i3
-    ./i3blocks
+    ./polybar
     ./syncthing
     ./unclutter
     ./rofi

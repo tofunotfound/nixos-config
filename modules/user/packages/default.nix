@@ -26,7 +26,7 @@ in
     [
       (if cfg.warpd.enable then warpd else null)
       (if cfg.mpv.enable then mpv else null)
-      (if cfg.discord.enable then discord else null)
+      (if cfg.discord.enable then vesktop else null)
       (if cfg.opencode.enable then opencode else null)
 
       (if (cfg.telegram == "cli") then inputs.tele-client.packages.${pkgs.system}.default else null)

@@ -19,7 +19,7 @@ in
       {
         ly.enable = lib.mkDefault true;
         xserver.enable = lib.mkDefault true;
-        bar = lib.mkDefault "i3blocks";
+        bar = "polybar";
       };
       services.xserver.windowManager.i3 =
       {

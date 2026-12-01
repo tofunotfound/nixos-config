@@ -74,7 +74,7 @@ in
             "${mod}+f" = "floating toggle";
 
             "${mod}+Shift+r" = "restart";
-            "${mod}+Shift+e" = "exec i3-nagbar -t \"Warning\" -m \"EXIT??\" -B \"Yes\" \"i3-msg exit\"}";
+            "${mod}+Shift+e" = "exec i3-nagbar -t \"Warning\" -m \"EXIT??\" -B \"Yes\" \"i3-msg exit\"";
 
             "${mod} + comma" = "exec rofi -show drun";
             "${mod} + o" = "exec ~/.config/rofi/scripts/calendar";
@@ -87,10 +87,10 @@ in
             "${mod}+c" = "exec warpd --normal";
             "${mod}+g" = "exec warpd --grid";
 
-            "XF86AudioRaiseVolume" = "exec wpctl set-volume @DEFAULT_SINK@ 5%+ && pkill -RTMIN+10 i3blocks && ~/.config/dunst/scripts/volume";
-            "XF86AudioLowerVolume" = "exec wpctl set-volume @DEFAULT_SINK@ 5%- && pkill -RTMIN+10 i3blocks && ~/.config/dunst/scripts/volume";
-            "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_SINK@ toggle && pkill -RTMIN+10 i3blocks && ~/.config/dunst/scripts/volume";
-            "XF86AudioMicMute" = "exec wpctl set-mute @DEFAULT_SOURCE@ toggle && pkill -RTMIN+10 i3blocks && ~/.config/dunst/scripts/volume mic";
+            "XF86AudioRaiseVolume" = "exec wpctl set-volume @DEFAULT_SINK@ 5%+ && ~/.config/dunst/scripts/volume";
+            "XF86AudioLowerVolume" = "exec wpctl set-volume @DEFAULT_SINK@ 5%- && ~/.config/dunst/scripts/volume";
+            "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_SINK@ toggle && ~/.config/dunst/scripts/volume";
+            "XF86AudioMicMute" = "exec wpctl set-mute @DEFAULT_SOURCE@ toggle";
 
             "XF86MonBrightnessUp" = "exec brightnessctl set +5% && ~/.config/dunst/scripts/brightness";
             "XF86MonBrightnessDown" = "exec brightnessctl set 5%- && ~/.config/dunst/scripts/brightness";
@@ -124,8 +124,8 @@ in
             audio =
             {
               "h" = "exec playerctl previous";
-              "j" = "exec wpctl set-volume @DEFAULT_SINK@ 5%- && pkill -RTMIN+10 i3blocks";
-              "k" = "exec wpctl set-volume @DEFAULT_SINK@ 5%+ && pkill -RTMIN+10 i3blocks";
+              "j" = "exec wpctl set-volume @DEFAULT_SINK@ 5%-";
+              "k" = "exec wpctl set-volume @DEFAULT_SINK@ 5%+";
               "l" = "exec playerctl next";
               "space" = "exec playerctl play-pause";
 
@@ -134,57 +134,6 @@ in
               "${mod}+p" = ''exec ~/.config/dunst/scripts/volume-live stop, mode "default"'';
             };
           };
-
-          bars =
-          [{
-            statusCommand = "${pkgs.i3blocks}/bin/i3blocks -c ~/.config/i3blocks/config";
-            extraConfig =
-            ''
-              bindsym button1 nop
-              #bindsym button4 nop
-              #bindsym button5 nop
-            '';
-
-            colors = lib.mkIf osConfig.systemSettings.stylix.enable
-            (
-
-              let
-                cfg = config.lib.stylix.colors.withHashtag;
-              in
-
-            {
-              background = cfg.base01;
-              statusline = cfg.base05;
-              separator = cfg.base03;
-
-              focusedWorkspace =
-              {
-                border = cfg.base0D;
-                background = cfg.base01;
-                text = cfg.base07;
-              };
-              activeWorkspace =
-              {
-                border = cfg.base03;
-                background = cfg.base01;
-                text = cfg.base05;
-              };
-              inactiveWorkspace =
-              {
-                border = cfg.base01;
-                background = cfg.base01;
-                text = cfg.base04;
-              };
-              urgentWorkspace =
-              {
-                border = cfg.base08;
-                background = cfg.base08;
-                text = cfg.base00;
-              };
-            });
-
-            fonts = config.stylix.targets.i3.exportedBarConfig.fonts;
-          }];
 
           startup =
           [

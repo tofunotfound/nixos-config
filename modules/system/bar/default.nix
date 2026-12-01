@@ -7,17 +7,17 @@ in
 {
   options.systemSettings.bar = lib.mkOption
   {
-    type = lib.types.enum [ "i3blocks" "polybar" ];
-    default = "i3blocks";
+    type = lib.types.enum [ "polybar" ];
+    default = "polybar";
   };
 
   config = lib.mkMerge
   [
-    (lib.mkIf (cfg == "i3blocks")
+    (lib.mkIf (cfg == "polybar")
     {
       home-manager.users.tofu.userSettings =
       {
-        i3blocks.enable = lib.mkDefault true;
+        polybar.enable = lib.mkDefault true;
       };
     })
   ];
