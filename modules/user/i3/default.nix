@@ -103,24 +103,16 @@ in
 
           keybindings =
           {
-            "${mod}+r" = ''mode "resize"'';
             "${mod}+p" = ''exec ~/.config/dunst/scripts/volume-live start, mode "audio"'';
+
+            "${mod}+Ctrl+h" = "resize shrink width 10 px or 10 ppt";
+            "${mod}+Ctrl+j" = "resize shrink height 10 px or 10 ppt";
+            "${mod}+Ctrl+k" = "resize grow height 10 px or 10 ppt";
+            "${mod}+Ctrl+l" = "resize grow width 10 px or 10 ppt";
           };
 
           modes =
           {
-            resize =
-            {
-              "h" = "resize shrink width 10 px or 10 ppt";
-              "j" = "resize shrink height 10 px or 10 ppt";
-              "k" = "resize grow height 10 px or 10 ppt";
-              "l" = "resize grow width 10 px or 10 ppt";
-
-              "Escape" = ''mode "default"'';
-              "Return" = ''mode "default"'';
-              "${mod}+r" = ''mode "default"'';
-            };
-
             audio =
             {
               "h" = "exec playerctl previous";
@@ -134,6 +126,8 @@ in
               "${mod}+p" = ''exec ~/.config/dunst/scripts/volume-live stop, mode "default"'';
             };
           };
+
+          bars = lib.mkForce [ ];
 
           startup =
           [
