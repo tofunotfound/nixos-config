@@ -35,11 +35,17 @@ in
             key = "Gen";
             text = ''echo "$(readlink /nix/var/nix/profiles/system | grep -oE '[0-9]+') ($(stat -c %y /nix/var/nix/profiles/system | cut -d' ' -f1))"'';
           }
-          {
-            type = "host";
-            format = "{family}";
-          }
           "kernel"
+          {
+            type = "wm";
+            key = "WM";
+            format = "{pretty-name} {version}";
+          }
+          "break"
+          #{
+          #  type = "host";
+          #  format = "{family}";
+          #}
           "uptime"
           {
             type = "disk";
@@ -47,11 +53,21 @@ in
             key = "Age";
             format = "{days} days, {hours} hours";
           }
-          "processes"
           "packages"
+          "processes"
           {
-            type = "wm";
-            key = "WM";
+            type = "netio";
+            key = "Session Σ RX";
+            detectTotal = true;
+            waitTime = "0";
+            format = "{1}";
+          }
+          {
+            type = "netio";
+            key = "Session Σ TX";
+            detectTotal = true;
+            waitTime = "0";
+            format = "{2}";
           }
           "break"
           {
@@ -62,13 +78,12 @@ in
             type = "gpu";
             format = "{name}";
           }
-          {
-            type = "display";
-            key = "Display";
-            format = "{width}x{height} in {inch}\", {refresh-rate} Hz";
-          }
+          #{
+          #  type = "display";
+          #  key = "Display";
+          #  format = "{width}x{height} in {inch}\", {refresh-rate} Hz";
+          #}
           "memory"
-          "disk"
           "break"
           {
             type = "battery";
