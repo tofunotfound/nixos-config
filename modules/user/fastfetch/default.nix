@@ -62,14 +62,12 @@ in
             type = "netio";
             key = "Session Σ RX";
             detectTotal = true;
-            waitTime = "0";
             format = "{1}";
           }
           {
             type = "netio";
             key = "Session Σ TX";
             detectTotal = true;
-            waitTime = "0";
             format = "{2}";
           }
           "break"
