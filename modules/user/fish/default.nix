@@ -24,14 +24,19 @@ in
     {
       home.packages = with pkgs;
       [
-        btop
       ];
+
+      userSettings =
+      {
+        starship.enable = true;
+      };
     })
 
     (lib.mkIf cfg.extraApps.enable
     {
       home.packages = with pkgs;
       [
+        btop
         yazi
         feh
       ];
@@ -39,7 +44,6 @@ in
       userSettings =
       {
         fastfetch.enable = true;
-        starship.enable = true;
       };
     })
   ];
