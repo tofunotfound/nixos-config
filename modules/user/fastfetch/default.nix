@@ -29,7 +29,10 @@ in
 
         modules =
         [
-          "os"
+          {
+            type = "os";
+            format = "{name} {version}";
+          }
           {
             type = "command";
             key = "Gen";
