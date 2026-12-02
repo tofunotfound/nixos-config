@@ -42,6 +42,7 @@ in
 
         git_status =
         {
+          up_to_date = "✓";
           format = "[](fg:blue bg:cyan)[ $all_status$ahead_behind ](fg:black bg:cyan)";
         };
 
