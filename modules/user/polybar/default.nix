@@ -182,13 +182,13 @@ in
           format-charging = "<animation-charging> <label-charging>";
           format-charging-foreground = colors.charging;
           format-discharging = "<ramp-capacity> <label-discharging>";
-          format-low = "<label-low>";
+          format-low = "<ramp-capacity> <label-low>";
           ramp-capacity-0 = "󰁺";
           ramp-capacity-1 = "󰁼";
           ramp-capacity-2 = "󰁾";
           ramp-capacity-3 = "󰂀";
           ramp-capacity-4 = "󰁹";
-          format-full = "󰁹 <label-full>";
+          format-full = "<ramp-capacity> <label-full>";
           animation-charging-0 = "󰂆";
           animation-charging-1 = "󰂈";
           animation-charging-2 = "󰂉";
@@ -197,7 +197,7 @@ in
           label-charging = "%percentage%%";
           label-discharging = "%percentage%%";
           label-full = "%percentage%%";
-          label-low = "󰁺 %percentage%%";
+          label-low = "%percentage%%";
           label-low-foreground = colors.critical;
         };
 
@@ -211,13 +211,13 @@ in
           format-charging = "<animation-charging> <label-charging>";
           format-charging-foreground = colors.charging;
           format-discharging = "<ramp-capacity> <label-discharging>";
-          format-low = "󰁺 <label-low>";
+          format-low = "<ramp-capacity> <label-low>";
           ramp-capacity-0 = "󰁺";
           ramp-capacity-1 = "󰁼";
           ramp-capacity-2 = "󰁾";
           ramp-capacity-3 = "󰂀";
           ramp-capacity-4 = "󰁹";
-          format-full = "󰁹 <label-full>";
+          format-full = "<ramp-capacity> <label-full>";
           animation-charging-0 = "󰂆";
           animation-charging-1 = "󰂈";
           animation-charging-2 = "󰂉";
