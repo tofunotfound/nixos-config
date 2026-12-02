@@ -3,8 +3,12 @@
 {
   config= lib.optionalAttrs osConfig.systemSettings.stylix.enable
   {
+    dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
     stylix =
     {
+      polarity = "dark";
+
       targets =
       {
         firefox =
