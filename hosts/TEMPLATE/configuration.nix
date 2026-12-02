@@ -22,6 +22,7 @@
 
     # software
     boot = "systemd"; # "systemd" or "wsl"
+    tlp.enable = true;
 
     # display server
     xserver.dpi = 96;

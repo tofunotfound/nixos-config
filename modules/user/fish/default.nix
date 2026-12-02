@@ -36,7 +36,11 @@ in
         feh
       ];
 
-      userSettings.fastfetch.enable = true;
+      userSettings =
+      {
+        fastfetch.enable = true;
+        starship.enable = true;
+      };
     })
   ];
 }

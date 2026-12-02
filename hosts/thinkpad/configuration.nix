@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  networking.hostName = "tofu";
+  networking.hostName = "laptop";
 
   system.stateVersion = "26.05";
 

@@ -18,6 +18,7 @@
     ./packages
     ./firefox
     ./theme
+    ./starship
   ];
 
 }
