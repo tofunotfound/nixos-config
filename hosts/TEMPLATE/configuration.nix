@@ -22,6 +22,7 @@
 
     # software
     boot = "systemd"; # "systemd" or "wsl"
+    ly.enable = true;
     tlp.enable = true;
     tmux.enable = true;
     torrent.enable = true;

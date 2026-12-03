@@ -7,8 +7,8 @@ in
 {
   options.systemSettings.wm = lib.mkOption
   {
-    type = lib.types.enum [ "i3" ];
-    default = "i3";
+    type = lib.types.enum [ "null" "i3" ];
+    default = "null";
   };
 
   config = lib.mkMerge
@@ -17,7 +17,6 @@ in
     {
       systemSettings =
       {
-        ly.enable = lib.mkDefault true;
         xserver.enable = lib.mkDefault true;
         bar = "polybar";
       };

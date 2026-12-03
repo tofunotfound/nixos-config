@@ -13,8 +13,6 @@
 
     # programs
     nvim.enable = true;
-    syncthing.enable = false;
-    telegram = "cli"; # "cli" or "desktop" or "null"
     opencode.enable = true;
   };
 }
