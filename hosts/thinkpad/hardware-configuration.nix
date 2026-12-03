@@ -11,12 +11,20 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-  { label = "NIXROOT";
+  {
+    label = "NIXROOT";
+    fsType = "ext4";
+  };
+
+  fileSystems."/mnt/torrents" =
+  {
+    label = "TORRENT";
     fsType = "ext4";
   };
 
   fileSystems."/boot" =
-  { label = "NIXBOOT";
+  {
+    label = "NIXBOOT";
     fsType = "vfat";
     options = [ "fmask=0077" "dmask=0077" ];
   };
