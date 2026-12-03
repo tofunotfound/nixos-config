@@ -7,6 +7,7 @@ in
 {
   options.systemSettings.brightnessctl.enable = lib.mkEnableOption "enable brightnessctl";
   options.systemSettings.default.enable = lib.mkEnableOption "enable default nix settings";
+  options.systemSettings.tmux.enable = lib.mkEnableOption "enable tmux";
 
   config = lib.mkMerge
   [
@@ -50,5 +51,10 @@ in
     (lib.mkIf cfg.brightnessctl.enable
     { environment.systemPackages = [ pkgs.brightnessctl ];
     })
+
+    (lib.mkIf cfg.tmux.enable
+    { environment.systemPackages = [ pkgs.tmux ];
+    })
+
   ];
 }

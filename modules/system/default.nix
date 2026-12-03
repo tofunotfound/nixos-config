@@ -16,6 +16,8 @@
     ./wm
     ./bar
     ./tlp
+    ./torrent
+    ./networking
   ];
  
 }

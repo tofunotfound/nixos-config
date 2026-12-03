@@ -18,7 +18,7 @@
     warpd.enable = true;
     mpv.enable = true;
     discord.enable = true;
-    telegram = "cli"; # "cli" or "desktop" or "null"
+    telegram = "cli"; # "cli" or "desktop"
     opencode.enable = true;
 
     # wm

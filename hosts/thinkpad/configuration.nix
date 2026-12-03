@@ -18,11 +18,13 @@
     fstrim.enable = true;
     zram.enable = true;
     brightnessctl.enable = true;
-    networkmanager.enable = true;
+    networking.enable = true;
 
     # software
     boot = "systemd"; # "systemd" or "wsl"
     tlp.enable = true;
+    tmux.enable = true;
+    torrent.enable = true;
 
     # display server
     xserver.dpi = 96;
