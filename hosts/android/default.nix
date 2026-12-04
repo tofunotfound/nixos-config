@@ -26,7 +26,7 @@
         ../../modules/user
       ];
 
-      disableModules =
+      disabledModules =
       [
         ../../modules/user/theme
       ];
