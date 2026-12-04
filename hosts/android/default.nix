@@ -10,7 +10,7 @@
 
   home-manager =
   {
-    useGlobalPkgs = true;
+    #useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "backup";
 
@@ -18,7 +18,7 @@
     {
       _module.args = { inherit inputs; };
 
-      home.stateVersion = "26.05";
+      home.stateVersion = "24.05";
 
       imports =
       [
@@ -29,6 +29,7 @@
       disabledModules =
       [
         ../../modules/user/theme
+        ../../modules/user/packages
       ];
     };
   };

@@ -12,7 +12,5 @@
 
     # programs
     nvim.enable = true;
-    telegram = "cli"; # "cli" or "desktop"
-    opencode.enable = true;
   };
 }
