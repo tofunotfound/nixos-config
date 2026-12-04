@@ -1,5 +1,5 @@
 {
-  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, nixos-wsl, nix-on-droid, stylix, tele-client, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, nixos-wsl, stylix, tele-client, ... }@inputs:
 
     let
       commonModules =
@@ -34,19 +34,6 @@
           ];
         };
       };
-
-      nixOnDroidConfigurations =
-      {
-        android = nix-on-droid.lib.nixOnDroidConfiguration
-        {
-          pkgs = import nixpkgs { system = "aarch64-linux"; };
-          extraSpecialArgs = { inherit inputs; };
-          modules =
-          [
-            ./hosts/android
-          ];
-        };
-      };
     };
 
   inputs =
@@ -59,10 +46,6 @@
 
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
-
-    nix-on-droid.url = "github:nix-community/nix-on-droid";
-    nix-on-droid.inputs.nixpkgs.follows = "nixpkgs";
-    nix-on-droid.inputs.home-manager.follows = "home-manager";
 
     tele-client.url = "github:sorokin-vladimir/tele";
     tele-client.inputs.nixpkgs.follows = "nixpkgs";
