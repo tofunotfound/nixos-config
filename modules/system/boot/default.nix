@@ -7,8 +7,8 @@ in
 {
   options.systemSettings.boot = lib.mkOption
   {
-    type = lib.types.enum [ "systemd" "wsl" ];
-    default = "systemd";
+    type = lib.types.enum [ "null" "systemd" "wsl" ];
+    default = "null";
   };
 
   config = lib.mkMerge

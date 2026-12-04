@@ -1,10 +1,10 @@
 {
-
   outputs = { self, nixpkgs, nixpkgs-stable, home-manager, nixos-wsl, stylix, tele-client, ... }@inputs:
 
     let
       commonModules =
-      [ { _module.args = { inherit inputs; }; }
+      [
+        { _module.args = { inherit inputs; }; }
 
         home-manager.nixosModules.home-manager
         nixos-wsl.nixosModules.default
@@ -12,40 +12,55 @@
       ];
     in
 
-    { nixosConfigurations =
-      { thinkpad = nixpkgs.lib.nixosSystem
-        { system = "x86_64-linux";
+    {
+      nixosConfigurations =
+      {
+        thinkpad = nixpkgs.lib.nixosSystem
+        {
+          system = "x86_64-linux";
           modules = commonModules ++
-          [ ./hosts/thinkpad
+          [
+            ./hosts/thinkpad
           ];
         };
 
 
         wsl = nixpkgs.lib.nixosSystem
-        { system = "x86_64-linux";
+        {
+          system = "x86_64-linux";
           modules = commonModules ++
-          [ ./hosts/wsl
+          [
+            ./hosts/wsl
+          ];
+        };
+
+        android = nixpkgs.lib.nixosSystem
+        {
+          system = "aarch64-linux";
+          modules = commonModules ++
+          [
+            ./hosts/android
           ];
         };
       };
     };
 
   inputs =
-    { nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-      nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+  {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
 
-      home-manager.url = "github:nix-community/home-manager/master"; 
-      home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    home-manager.url = "github:nix-community/home-manager/master"; 
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-      nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
-      nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
+    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+    nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
 
-      tele-client.url = "github:sorokin-vladimir/tele";
-      tele-client.inputs.nixpkgs.follows = "nixpkgs";
+    tele-client.url = "github:sorokin-vladimir/tele";
+    tele-client.inputs.nixpkgs.follows = "nixpkgs";
 
-      stylix.url = "github:danth/stylix";
-      stylix.inputs.nixpkgs.follows = "nixpkgs";
-    };
-
+    stylix.url = "github:danth/stylix";
+    stylix.inputs.nixpkgs.follows = "nixpkgs";
+  };
 }
 
