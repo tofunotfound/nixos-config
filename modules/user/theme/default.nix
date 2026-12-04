@@ -1,4 +1,4 @@
-{ osConfig, lib, ... }:
+{ osConfig?{ }, lib, ... }:
 
 {
   config= lib.optionalAttrs (osConfig.systemSettings.stylix.enable or false)
