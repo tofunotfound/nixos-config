@@ -1,7 +1,7 @@
 { config, pkgs, inputs, ... }:
 
 {
-  user.shell = "${pkgs.fish}/bin/fish";
+  user.shell = "${pkgs.zsh}/bin/zsh";
 
   imports =
   [
