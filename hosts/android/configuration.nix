@@ -13,6 +13,7 @@
 
   environment.sessionVariables = {
     EDITOR = "nvim";
+    XDG_RUNTIME_DIR = "/data/data/com.termux.nix/files/usr/tmp";
   };
 
   system.stateVersion = "24.05";
