@@ -9,6 +9,7 @@
     p7zip
     btop
     git
+    openssh
   ];
 
   environment.sessionVariables = {
