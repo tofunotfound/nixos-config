@@ -16,7 +16,14 @@
 
     config =
     {
-      _module.args = { inherit inputs; };
+      _module.args =
+      {
+        inherit inputs;
+        osConfig =
+        {
+          systemSettings.stylix.enable = false;
+        };
+      };
 
       home.stateVersion = "26.05";
 
