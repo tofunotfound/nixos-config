@@ -8,7 +8,7 @@
     ./configuration.nix
   ];
 
-  home-manager.extraSpecialArgs = { inherit inputs; };
+  home-manager.extraSpecialArgs = { inherit inputs; osConfig = config; };
   home-manager =
   {
     useGlobalPkgs = true;
@@ -18,7 +18,8 @@
 
     {
       stateVersion = "26.05";
-      imports =      [
+      imports =
+      [
         ./home.nix
         ../../modules/user
       ];
