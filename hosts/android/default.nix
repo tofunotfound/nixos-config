@@ -14,11 +14,11 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "backup";
-    config =
+    config = { config, pkgs, ... }:
+
     {
       stateVersion = "26.05";
-      imports = { config, pkgs, ... }:
-      [
+      imports =      [
         ./home.nix
         ../../modules/user
       ];

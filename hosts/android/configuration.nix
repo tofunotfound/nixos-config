@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  #nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.extraOptions = '' experimental-features = nix-command flakes '';
 
   environment.packages = with pkgs;
   [
