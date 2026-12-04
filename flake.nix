@@ -33,11 +33,15 @@
             ./hosts/wsl
           ];
         };
+      };
 
-        android = nixpkgs.lib.nixosSystem
+      nixOnDroidConfigurations =
+      {
+        android = nix-on-droid.lib.nixOnDroidConfiguration
         {
-          system = "aarch64-linux";
-          modules = commonModules ++
+          pkgs = impotr nixpkgs { system = "aarch64-linux"; };
+          extraSpecialArgs = { inherit inputs; };
+          modules =
           [
             ./hosts/android
           ];
@@ -55,6 +59,9 @@
 
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
+
+    nix-on-droid.url = "github:nix-community/nix-on-droid";
+    nix-on-droid.inputs.nixpkgs.follows = "nixpkgs";
 
     tele-client.url = "github:sorokin-vladimir/tele";
     tele-client.inputs.nixpkgs.follows = "nixpkgs";
