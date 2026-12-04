@@ -1,5 +1,5 @@
 {
-  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, nixos-wsl, stylix, tele-client, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, nixos-wsl, nix-on-droid, stylix, tele-client, ... }@inputs:
 
     let
       commonModules =
