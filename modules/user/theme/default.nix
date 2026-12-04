@@ -1,7 +1,7 @@
 { osConfig, lib, ... }:
 
 {
-  config= lib.optionalAttrs osConfig.systemSettings.stylix.enable
+  config= lib.optionalAttrs (osConfig.systemSettings.stylix.enable or false)
   {
     dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 

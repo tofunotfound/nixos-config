@@ -8,7 +8,7 @@
     ./configuration.nix
   ];
 
-  home-manager.extraSpecialArgs = { inherit inputs; osConfig = config; };
+  home-manager.extraSpecialArgs = { inherit inputs; };
   home-manager =
   {
     useGlobalPkgs = true;
