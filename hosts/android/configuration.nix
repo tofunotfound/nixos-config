@@ -3,7 +3,7 @@
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  enironment.packages = with pkgs;
+  environment.packages = with pkgs;
   [
     neovim
     p7zip
