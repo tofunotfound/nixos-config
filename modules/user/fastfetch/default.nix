@@ -45,10 +45,6 @@ in
             format = "{pretty-name} {version}";
           }
           "break"
-          #{
-          #  type = "host";
-          #  format = "{family}";
-          #}
           "uptime"
           {
             type = "disk";
@@ -56,7 +52,10 @@ in
             key = "Age";
             format = "{days} days, {hours} hours";
           }
-          "packages"
+          {
+            type = "packages";
+            format = "{nix-system} (system), {nix-user} (user)";
+          }
           "processes"
           {
             type = "netio";
