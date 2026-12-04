@@ -16,14 +16,7 @@
 
     config =
     {
-      _module.args =
-      {
-        inherit inputs;
-        osConfig =
-        {
-          systemSettings.stylix.enable = false;
-        };
-      };
+      _module.args = { inherit inputs; };
 
       home.stateVersion = "26.05";
 
@@ -31,6 +24,11 @@
       [
         ./home.nix
         ../../modules/user
+      ];
+
+      disableModules =
+      [
+        ../../modules/user/theme
       ];
     };
   };
