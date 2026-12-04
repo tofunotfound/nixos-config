@@ -8,16 +8,18 @@
     ./configuration.nix
   ];
 
-  home-manager.extraSpecialArgs = { inherit inputs; };
   home-manager =
   {
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "backup";
-    config = { config, pkgs, ... }:
 
+    config =
     {
-      stateVersion = "26.05";
+      _module.args = { inherit inputs; };
+
+      home.stateVersion = "26.05";
+
       imports =
       [
         ./home.nix
