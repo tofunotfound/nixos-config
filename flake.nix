@@ -7,7 +7,6 @@
         { _module.args = { inherit inputs; }; }
 
         home-manager.nixosModules.home-manager
-        nixos-wsl.nixosModules.default
         stylix.nixosModules.stylix
       ];
     in
@@ -32,6 +31,7 @@
           modules = commonModules ++
           [
             ./hosts/wsl
+            nixos-wsl.nixosModules.default
           ];
         };
       };
@@ -41,6 +41,7 @@
   {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     home-manager.url = "github:nix-community/home-manager/master"; 
@@ -49,11 +50,11 @@
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
 
-    tele-client.url = "github:sorokin-vladimir/tele";
-    tele-client.inputs.nixpkgs.follows = "nixpkgs";
-
     stylix.url = "github:danth/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
+
+    tele-client.url = "github:sorokin-vladimir/tele";
+    tele-client.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
 
