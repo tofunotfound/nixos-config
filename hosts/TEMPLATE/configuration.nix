@@ -26,6 +26,7 @@
     tlp.enable = true;
     tmux.enable = true;
     torrent.enable = true;
+    steam.enable = true;
 
     # display server
     xserver.dpi = 96;
