@@ -21,7 +21,7 @@
     networking.enable = true;
 
     # software
-    boot = "systemd"; # "systemd" or "wsl"
+    boot = "systemd";
     ly.enable = true;
     tmux.enable = true;
     torrent.enable = true;

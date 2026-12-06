@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.systemSettings.boot;
@@ -7,7 +7,7 @@ in
 {
   options.systemSettings.boot = lib.mkOption
   {
-    type = lib.types.enum [ "null" "systemd" "wsl" ];
+    type = lib.types.enum [ "systemd" "wsl" ];
     default = "null";
   };
 
@@ -21,13 +21,6 @@ in
         loader.efi.canTouchEfiVariables = true;
         kernelPackages = pkgs.linuxPackages_latest;
       };
-    })
-
-    (lib.mkIf (cfg == "wsl")
-    {
-      wsl.enable = true;
-      wsl.defaultUser = "tofu";
-      networking.wireless.enable = false;
     })
   ];
 }
