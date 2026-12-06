@@ -1,5 +1,5 @@
 {
-  outputs = { self, nixpkgs, nixpkgs-stable, home-manager, nixos-wsl, stylix, tele-client, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-stable, nixos-hardware, home-manager, nixos-wsl, stylix, tele-client, ... }@inputs:
 
     let
       commonModules =
@@ -21,6 +21,7 @@
           modules = commonModules ++
           [
             ./hosts/thinkpad
+            nixos-hardware.nixosModules.lenovo-thinkpad-t480
           ];
         };
 
@@ -40,6 +41,7 @@
   {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     home-manager.url = "github:nix-community/home-manager/master"; 
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
