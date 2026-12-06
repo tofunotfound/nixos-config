@@ -16,12 +16,6 @@
     fsType = "ext4";
   };
 
-  fileSystems."/mnt/torrents" =
-  {
-    label = "TORRENT";
-    fsType = "ext4";
-  };
-
   fileSystems."/boot" =
   {
     label = "NIXBOOT";

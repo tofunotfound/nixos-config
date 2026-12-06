@@ -31,6 +31,7 @@ in
         {
           truncation_length = 0;
           truncate_to_repo = false;
+          read_only = "  ";
         };
 
         cmd_duration =

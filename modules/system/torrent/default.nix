@@ -13,10 +13,10 @@ in
 
     systemd.tmpfiles.rules =
     [
-      "d /mnt/torrents 0775 transmission transmission -"
-      "d /mnt/torrents/download 0775 transmission transmission -"
-      "d /mnt/torrents/incomplete 0775 transmission transmission -"
-      "d /mnt/torrents/watch 0775 transmission transmission -"
+      "d /srv/torrents 0775 transmission transmission -"
+      "d /srv/torrents/downloads 0775 transmission transmission -"
+      "d /srv/torrents/incomplete 0775 transmission transmission -"
+      "d /srv/torrents/watch 0775 transmission transmission -"
     ];
     services.transmission =
     {
@@ -27,10 +27,10 @@ in
 
       settings =
       {
-        download-dir = "/mnt/torrents/download";
-        incomplete-dir = "/mnt/torrents/incomplete";
+        download-dir = "/srv/torrents/downloads";
+        incomplete-dir = "/srv/torrents/incomplete";
         incomplete-dir-enabled = true;
-        watch-dir = "/mnt/torrents/watch";
+        watch-dir = "/srv/torrents/watch";
         watch-dir-enabled = true;
 
         peer-port = 49164;
