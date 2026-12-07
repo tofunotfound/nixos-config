@@ -13,6 +13,6 @@
 
     # programs
     nvim.enable = true;
-    opencode.enable = true;
+    opencode.enable = false;
   };
 }
