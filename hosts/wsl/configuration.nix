@@ -1,21 +1,23 @@
 { ... }:
 
 {
-  networking.hostName = "wsl";
-
-  system.stateVersion = "26.05";
-
-  time.timeZone = "Europe/Minsk";
-  i18n.defaultLocale = "ru_RU.UTF-8";
-
-  wsl =
+  config =
   {
-    enable = true;
-    defaultUser = "nixos";
-  };
+    systemSettings =
+    {
+      # user
+      user = "tofu";
+      hostname = "wsl";
 
-  systemSettings =
-  {
-    default.enable = true;
+      # software
+      tmux.enable = true;
+      torrent.enable = false;
+
+      # theme
+      stylix =
+      {
+        enable = true;
+      };
+    };
   };
 }

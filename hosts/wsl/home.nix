@@ -1,18 +1,26 @@
 { ... }:
 
 {
-  userSettings =
+  config =
   {
-    terminal = "kitty"; # "kitty" or "alacritty"
-    shell =
+    userSettings =
     {
-      enable = true;
-      apps.enable = true;
-      extraApps.enable = true;
-    };
+      # user
+      nickname = "tofunotfound";
+      email = "tofunotfound@gmail.com";
 
-    # programs
-    nvim.enable = true;
-    opencode.enable = false;
+      # terminal
+      shell =
+      {
+        enable = true;
+        apps.enable = true;
+        extraApps.enable = true;
+      };
+
+      # programs
+      nvim.enable = true;
+      telegram = "null"; # "cli" or "desktop"
+      opencode.enable = false;
+    };
   };
 }

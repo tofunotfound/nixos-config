@@ -1,31 +1,31 @@
-{ config, pkgs, inputs, ... }:
+{ config, lib, inputs, ... }:
+
+let
+  cfg = config.systemSettings.user;
+in
 
 {
-  users.users.tofu =
-  {
-    isNormalUser = true;
-    shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" ];
-  };
-
   imports =
   [
     ./configuration.nix
+    ./hardware-configuration.nix
     ../../modules/system
   ];
 
-  home-manager.extraSpecialArgs = { inherit inputs; };
-  home-manager.users.tofu = { config, pkgs, ... }:
+  config =
   {
-    home.username = "tofu";
-    home.homeDirectory = "/home/tofu";
-    home.backupFileExtension = "backup";
-    home.stateVersion = "26.05";
+    home-manager =
+    {
+      extraSpecialArgs = { inherit inputs; };
 
-    imports =
-    [
-      ./home.nix
-      ../../modules/user
-    ];
+      users.${cfg} =
+      {
+        imports =
+        [
+          ./home.nix
+          ../../modules/user
+        ];
+      };
+    };
   };
 }

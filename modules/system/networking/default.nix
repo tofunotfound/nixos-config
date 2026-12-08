@@ -1,17 +1,26 @@
 { config, lib, ... }:
 
 let
-  cfg = config.systemSettings.networking;
+  cfg = config.systemSettings;
 in
 
 {
-  options.systemSettings.networking.enable = lib.mkEnableOption "enable networking settings";
+  options.systemSettings.hostname = lib.mkOption
+  {
+    type = lib.types.str;
+  };
+  options.systemSettings.networkmanager.enable = lib.mkEnableOption "enable networking settings";
 
-  config = lib.mkIf cfg.enable
+  config =
   {
     networking =
     {
-      networkmanager.enable = true;
+      hostName = cfg.hostname;
+
+      networkmanager = lib.mkIf cfg.networkmanager.enable
+      {
+        enable = true;
+      };
 
       firewall =
       {

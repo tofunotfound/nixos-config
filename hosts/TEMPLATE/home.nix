@@ -1,27 +1,35 @@
 { ... }:
 
 {
-  userSettings =
+  config =
   {
-    terminal = "kitty"; # "kitty" or "alacritty"
-    shell =
+    userSettings =
     {
-      enable = true;
-      apps.enable = true;
-      extraApps.enable = true;
+      # user
+      nickname = "nixos";
+      email = "nixos@email.com";
+
+      # terminal
+      terminal = "kitty"; # "kitty" or "alacritty"
+      shell =
+      {
+        enable = true;
+        apps.enable = true;
+        extraApps.enable = true;
+      };
+
+      # programs
+      browser = "firefox";
+      nvim.enable = true;
+      syncthing.enable = true;
+      warpd.enable = true;
+      mpv.enable = true;
+      discord.enable = true;
+      telegram = "cli"; # "cli" or "desktop"
+      opencode.enable = true;
+
+      # wm
+      rofi.dpi = 196;
     };
-
-    # programs
-    browser = "firefox";
-    nvim.enable = true;
-    syncthing.enable = true;
-    warpd.enable = true;
-    mpv.enable = true;
-    discord.enable = true;
-    telegram = "cli"; # "cli" or "desktop"
-    opencode.enable = true;
-
-    # wm
-    rofi.dpi = 196;
   };
 }

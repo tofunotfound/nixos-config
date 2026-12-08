@@ -1,13 +1,10 @@
-{ config, pkgs, inputs, ... }:
+{ config, lib, inputs, ... }:
+
+let
+  cfg = config.systemSettings.user;
+in
 
 {
-  users.users.nixos =
-  {
-    isNormalUser = true;
-    shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" ];
-  };
-
   imports =
   [
     ./configuration.nix
@@ -15,18 +12,20 @@
     ../../modules/system
   ];
 
-  home-manager.extraSpecialArgs = { inherit inputs; };
-  home-manager.users.nixos = { config, pkgs, ... }:
+  config =
   {
-    home.username = "nixos";
-    home.homeDirectory = "/home/nixos";
-    home.backupFileExtension = "backup";
-    home.stateVersion = "26.05";
+    home-manager =
+    {
+      extraSpecialArgs = { inherit inputs; };
 
-    imports =
-    [
-      ./home.nix
-      ../../modules/user
-    ];
+      users.${cfg} =
+      {
+        imports =
+        [
+          ./home.nix
+          ../../modules/user
+        ];
+      };
+    };
   };
 }
