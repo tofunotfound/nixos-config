@@ -18,6 +18,7 @@
       };
 
       # programs
+      git.enable = true;
       nvim.enable = true;
       telegram = "null"; # "cli" or "desktop"
       opencode.enable = false;

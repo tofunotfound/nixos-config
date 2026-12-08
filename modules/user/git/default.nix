@@ -6,7 +6,10 @@ in
 
 {
   options.userSettings =
-  {  email = lib.mkOption
+  {
+     git.enable = lib.mkEnableOption "enable git settings";
+
+     email = lib.mkOption
      {
        type = lib.types.str;
      };
@@ -17,7 +20,7 @@ in
      };
   };
 
-  config =
+  config = lib.mkIf cfg.git.enable
   {
     programs.git =
     {

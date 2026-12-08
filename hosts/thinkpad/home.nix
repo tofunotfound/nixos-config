@@ -20,6 +20,7 @@
 
       # programs
       xdg.enable = true;
+      git.enable = true;
       browser = "firefox";
       nvim.enable = true;
       syncthing.enable = true;
