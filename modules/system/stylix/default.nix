@@ -5,7 +5,27 @@ let
 in
 
 {
-  options.systemSettings.stylix.enable = lib.mkEnableOption "enable stylix";
+  options.systemSettings =
+  {
+    stylix.enable = lib.mkEnableOption "enable stylix";
+    stylix =
+    {
+      fonts =
+      {
+        default = lib.mkOption
+        {
+          type = lib.types.int;
+          default = 15;
+        };
+
+        term = lib.mkOption
+        {
+          type = lib.types.int;
+          default = 20;
+        };
+      };
+    };
+  };
 
   config = lib.mkIf cfg.enable
   {
@@ -37,10 +57,10 @@ in
       {
         sizes =
         {
-          applications = 15;
-          desktop = 15;
-          popups = 15;
-          terminal = 15;
+          applications = cfg.fonts.default;
+          desktop = cfg.fonts.default;
+          popups = cfg.fonts.default;
+          terminal = cfg.fonts.default;
         };
 
         monospace =

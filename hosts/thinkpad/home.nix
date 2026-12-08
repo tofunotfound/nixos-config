@@ -10,6 +10,7 @@
       email = "tofunotfound@gmail.com";
 
       # setup
+      st.enable = true;
       kitty.enable = true;
       shell =
       {

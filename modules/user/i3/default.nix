@@ -62,7 +62,9 @@ in
             "${mod}+Shift+9" = "move container to workspace number 9";
             "${mod}+Shift+0" = "move container to workspace number 10";
 
-            "${mod}+Return" = "exec i3-sensible-terminal";
+            "${mod}+Return" = "exec st";
+            "${mod}+Shift+Return" = "exec kitty";
+            #"${mod}+Return" = "exec i3-sensible-terminal";
 
             "${mod}+q" = "kill";
             "${mod}+n" = "split v";

@@ -33,6 +33,12 @@
       stylix =
       {
         enable = true;
+
+        fonts =
+        {
+          default = 15;
+          term = 20;
+        };
       };
     };
   };

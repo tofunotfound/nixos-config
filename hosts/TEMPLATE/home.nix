@@ -10,6 +10,7 @@
       email = "nixos@email.com";
 
       # setup
+      st.enable = true;
       kitty.enable = true;
       shell =
       {
