@@ -5,35 +5,31 @@ let
 in
 
 {
-  options.systemSettings.wm = lib.mkOption
+  options.systemSettings.i3.enable = lib.mkEnableOption "enable i3 wm";
+
+  config = lib.mkIf cfg.i3.enable
   {
-    type = lib.types.enum [ "null" "i3" ];
-    default = "null";
-  };
-
-  config = lib.mkMerge
-  [
-    (lib.mkIf (cfg.wm == "i3")
+    services.xserver.windowManager.i3 =
     {
-      systemSettings =
-      {
-        xserver.enable = lib.mkDefault true;
-        bar = "polybar";
-      };
-      services.xserver.windowManager.i3 =
-      {
-        enable = true;
-        extraPackages = [ pkgs.xclip ];
-      };
+      enable = true;
+      extraPackages = [ pkgs.xclip ];
+    };
 
-      home-manager.users.tofu.userSettings =
-      {
-        dunst.enable = lib.mkDefault true;
-        i3.enable = lib.mkDefault true;
-        rofi.enable = lib.mkDefault true;
-        unclutter.enable = lib.mkDefault true;
-        warpd.enable = true;
-      };
-    })
-  ];
+    systemSettings =
+    {
+      xserver.enable = lib.mkDefault true;
+    };
+
+    home-manager.users.tofu.userSettings =
+    {
+      i3.enable = lib.mkDefault true;
+      polybar.enable = lib.mkDefault true;
+
+      rofi.enable = lib.mkDefault true;
+
+      warpd.enable = true;
+      dunst.enable = lib.mkDefault true;
+      unclutter.enable = lib.mkDefault true;
+    };
+  };
 }

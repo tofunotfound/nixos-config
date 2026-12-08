@@ -4,47 +4,6 @@ let
   cfg = config.userSettings.polybar;
 
   stylix = osConfig.systemSettings.stylix.enable;
-
-  colors =
-    if stylix then
-      let
-        inherit (config.lib.stylix.colors.withHashtag)
-          base00 base01 base04 base05 base08 base0D;
-      in
-      {
-        background = base01;
-        foreground = base05;
-        dim = base04;
-        accent = base0D;
-        alert = base08;
-        warning = "#ffd166";
-        critical = "#ff6b6b";
-        charging = "#4ade80";
-        black = base00;
-      }
-    else
-      {
-        background = "#000000";
-        foreground = "#e6d9f2";
-        dim = "#4a3a5c";
-        accent = "#a78bfa";
-        alert = "#ff7eb6";
-        warning = "#ffd166";
-        critical = "#ff6b6b";
-        charging = "#4ade80";
-        black = "#000000";
-      };
-
-  font =
-    if stylix then config.stylix.fonts.monospace.name
-    else "JetBrainsMono Nerd Font";
-
-  package = pkgs.polybar.override
-  {
-    i3Support = true;
-    pulseSupport = true;
-    iwSupport = true;
-  };
 in
 
 {
@@ -52,7 +11,7 @@ in
 
   config = lib.mkIf cfg.enable
   {
-    xsession.windowManager.i3.config.startup = lib.mkIf (osConfig.systemSettings.wm == "i3")
+    xsession.windowManager.i3.config.startup = lib.mkIf osConfig.systemSettings.i3.enable
     [
       { command = "systemctl --user restart polybar.service"; always = true; notification = false; }
     ];
@@ -245,17 +204,6 @@ in
           label-disconnected-foreground = colors.alert;
         };
       };
-    };
-
-    systemd.user.services.polybar =
-    {
-      Service.ExecStartPre =
-      [
-        "-${pkgs.procps}/bin/pkill -x i3bar"
-        "-${pkgs.procps}/bin/pkill -x i3blocks"
-      ];
-
-      Install.WantedBy = lib.mkForce [ "graphical-session.target" ];
     };
   };
 }

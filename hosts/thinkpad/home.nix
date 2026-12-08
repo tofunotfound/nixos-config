@@ -9,21 +9,21 @@
       nickname = "tofunotfound";
       email = "tofunotfound@gmail.com";
 
-      # terminal
-      terminal = "kitty"; # "kitty" or "alacritty"
+      # setup
+      kitty.enable = true;
       shell =
       {
         enable = true;
         apps.enable = true;
         extraApps.enable = true;
       };
-
-      # programs
-      git.enable = true;
-      nvim.enable = true;
       xdg.enable = true;
 
+      # programs
       browser = "firefox";
+      nvim.enable = true;
+
+      git.enable = true;
 
       syncthing.enable = true;
 
@@ -33,6 +33,9 @@
       telegram = "cli"; # "cli" or "desktop"
 
       opencode.enable = true;
+
+      # theme
+      stylix.enable = true;
     };
   };
 }

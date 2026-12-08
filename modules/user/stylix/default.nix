@@ -1,10 +1,14 @@
-{ osConfig, lib, ... }:
+{ config, lib, ... }:
+
+let
+  cfg = config.userSettings.stylix;
+in
 
 {
-  config= lib.optionalAttrs osConfig.systemSettings.stylix.enable
-  {
-    dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+  options.userSettings.stylix.enable = lib.mkEnableOption "enable stylix for user";
 
+  config= lib.mkIf cfg.enable
+  {
     stylix =
     {
       polarity = "dark";

@@ -49,6 +49,13 @@
     environment.shells = [ pkgs.fish ];
     users.defaultUserShell = pkgs.fish;
 
+    boot =
+    {
+      loader.systemd-boot.enable = true;
+      loader.efi.canTouchEfiVariables = true;
+      kernelPackages = pkgs.linuxPackages_latest;
+    };
+
     documentation.nixos.enable = lib.mkForce false;
     programs.nano.enable = lib.mkForce false;
   };

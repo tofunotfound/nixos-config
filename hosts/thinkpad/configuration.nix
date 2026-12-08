@@ -24,7 +24,7 @@
       steam.enable = true;
 
       # wm
-      wm = "i3";
+      i3.enable = true;
 
       # theme
       stylix =

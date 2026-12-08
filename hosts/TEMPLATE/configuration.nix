@@ -27,7 +27,7 @@
       xserver.dpi = 96;
 
       # wm
-      wm = "i3";
+      i3.enable = true;
 
       # theme
       stylix =

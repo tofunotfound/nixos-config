@@ -9,18 +9,10 @@ in
 
   config = lib.mkIf cfg.enable
   {
-    programs.dconf.enable = true;
-    xdg.portal =
-    {
-      enable = true;
-      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-    };
-
     stylix =
     {
       enable = true;
 
-      polarity = "dark";
       base16Scheme =
       {
         base00 = "000000";
