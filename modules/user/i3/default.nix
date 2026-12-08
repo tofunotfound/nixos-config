@@ -80,8 +80,8 @@ in
             "${mod} + o" = "exec ~/.config/rofi/scripts/calendar";
             "${mod} + b" = "exec FORCE_BATTERY=1 ~/.config/dunst/scripts/battery";
 
-            "Print" = "exec bash -c 'mkdir -p ~/media/screenshots && maim -s -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
-            "Shift+Print" = "exec bash -c 'mkdir -p ~/media/screenshots && maim -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
+            "Print" = "exec bash -c 'maim -s -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
+            "Shift+Print" = "exec bash -c 'maim -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
 
             "${mod}+x" = "exec warpd --hint";
             "${mod}+c" = "exec warpd --normal";

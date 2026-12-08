@@ -19,6 +19,7 @@
       };
 
       # programs
+      xdg.enable = true;
       browser = "firefox";
       nvim.enable = true;
       syncthing.enable = true;
