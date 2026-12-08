@@ -1,5 +1,16 @@
 {
-  outputs = { self, nixpkgs, nixpkgs-stable, nixos-hardware, home-manager, nixos-wsl, stylix, tele-client, ... }@inputs:
+  outputs =
+  {
+    self,
+    nixpkgs,
+    nixpkgs-stable,
+    nixos-hardware,
+    home-manager,
+    nixos-wsl,
+    stylix,
+    tele-client,
+    ...
+  }@inputs:
 
     let
       commonModules =
