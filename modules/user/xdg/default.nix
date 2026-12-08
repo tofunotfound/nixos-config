@@ -24,6 +24,7 @@ in
       publicShare = "${config.home.homeDirectory}/sync";
       desktop = null;
       templates = null;
+      projects = null;
 
       extraConfig =
       {
