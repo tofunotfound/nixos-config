@@ -18,7 +18,6 @@
       brightnessctl.enable = true;
 
       # software
-      boot = "systemd";
       ly.enable = true;
       tmux.enable = true;
       torrent.enable = true;

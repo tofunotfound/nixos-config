@@ -18,14 +18,10 @@
       brightnessctl.enable = true;
 
       # software
-      boot = "systemd";
       ly.enable = true;
       tmux.enable = true;
       torrent.enable = true;
       steam.enable = true;
-
-      # display server
-      xserver.dpi = 96;
 
       # wm
       wm = "i3";

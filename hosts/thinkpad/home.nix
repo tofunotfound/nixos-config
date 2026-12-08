@@ -19,19 +19,20 @@
       };
 
       # programs
-      xdg.enable = true;
       git.enable = true;
-      browser = "firefox";
       nvim.enable = true;
+      xdg.enable = true;
+
+      browser = "firefox";
+
       syncthing.enable = true;
-      warpd.enable = true;
+
       mpv.enable = true;
+
       discord.enable = true;
       telegram = "cli"; # "cli" or "desktop"
-      opencode.enable = true;
 
-      # wm
-      rofi.dpi = 196;
+      opencode.enable = true;
     };
   };
 }

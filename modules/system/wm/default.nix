@@ -32,6 +32,7 @@ in
         i3.enable = lib.mkDefault true;
         rofi.enable = lib.mkDefault true;
         unclutter.enable = lib.mkDefault true;
+        warpd.enable = true;
       };
     })
   ];

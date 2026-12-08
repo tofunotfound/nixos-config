@@ -3,10 +3,8 @@
   {
     self,
     nixpkgs,
-    nixpkgs-stable,
     nixos-hardware,
     home-manager,
-    nixos-wsl,
     stylix,
     tele-client,
     ...
@@ -34,17 +32,6 @@
             nixos-hardware.nixosModules.lenovo-thinkpad-t480
           ];
         };
-
-
-        wsl = nixpkgs.lib.nixosSystem
-        {
-          system = "x86_64-linux";
-          modules = commonModules ++
-          [
-            ./hosts/wsl
-            nixos-wsl.nixosModules.default
-          ];
-        };
       };
     };
 
@@ -57,9 +44,6 @@
 
     home-manager.url = "github:nix-community/home-manager/master"; 
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
-    nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
 
     stylix.url = "github:danth/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
