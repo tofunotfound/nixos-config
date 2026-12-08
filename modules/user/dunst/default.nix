@@ -5,8 +5,6 @@ let
 in
 
 {
-  imports = [ ./scripts ];
-
   options.userSettings.dunst.enable = lib.mkEnableOption "enable dunst";
 
   config = lib.mkIf cfg.enable
@@ -28,6 +26,30 @@ in
           horizontal_padding = 10;
         };
       };
+    };
+
+    xdg.configFile."dunst/scripts/battery" =
+    {
+      executable = true;
+      source = ./scripts/battery.sh;
+    };
+
+    xdg.configFile."dunst/scripts/brightness" =
+    {
+      executable = true;
+      source = ./scripts/brightness.sh;
+    };
+
+    xdg.configFile."dunst/scripts/volume" =
+    {
+      executable = true;
+      source = ./scripts/volume.sh;
+    };
+
+    xdg.configFile."dunst/scripts/volume-live" =
+    {
+      executable = true;
+      source = ./scripts/volume-live.sh;
     };
   };
 }

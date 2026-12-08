@@ -6,7 +6,7 @@
     xdg.configFile."systemd/mute-led" =
     {
       executable = true;
-      source = ./mute-led.sh;
+      source = ./scripts/mute-led.sh;
     };
 
     systemd.user.services.mute-led =

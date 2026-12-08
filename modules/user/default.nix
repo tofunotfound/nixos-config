@@ -1,24 +1,15 @@
-{ ... }:
+{ lib, ... }:
+
+let
+  allFiles = lib.filesystem.listFilesRecursive ./.;
+
+  nixFiles = builtins.filter
+  (file:
+    lib.hasSuffix ".nix" (toString file)
+    && file != ./default.nix
+  ) allFiles;
+in
 
 {
-
-  imports =
-  [ ./terminal
-    ./fastfetch
-    ./fish
-    ./i3
-    ./polybar
-    ./syncthing
-    ./unclutter
-    ./rofi
-    ./nvim
-    ./nixpkgs
-    ./dunst
-    ./systemd
-    ./packages
-    ./firefox
-    ./theme
-    ./starship
-  ];
-
+  imports = nixFiles;
 }

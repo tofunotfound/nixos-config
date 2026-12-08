@@ -12,8 +12,6 @@ in
     default = 196;
   };
 
-  imports = [ ./scripts ];
-
   config = lib.mkIf cfg.enable
   {
     home.packages = [ pkgs.util-linux ];
@@ -29,6 +27,15 @@ in
         matching = "fuzzy";
         sort = true;
         sorting-method = "fzf";
+      };
+    };
+
+    xdg.configFile =
+    {
+      "rofi/scripts/calendar" =
+      {
+        executable = true;
+        source = ./scripts/calendar.sh;
       };
     };
   };
