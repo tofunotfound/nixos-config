@@ -32,8 +32,8 @@ in
       (if (cfg.telegram == "cli") then inputs.tele-client.packages.${pkgs.system}.default else null)
       (if (cfg.telegram == "desktop") then telegram-desktop else null)
 
-      (if (osConfig.systemSettings.wm == "i3") then playerctl else null)
-      (if (osConfig.systemSettings.wm == "i3") then maim else null)
+      (if (osConfig.systemSettings.i3.enable) then playerctl else null)
+      (if (osConfig.systemSettings.i3.enable) then maim else null)
     ]);
   };
 }
