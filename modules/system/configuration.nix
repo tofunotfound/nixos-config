@@ -42,7 +42,7 @@
         btop
       ];
 
-      variables.EDITOR = "nvim";
+      variables.EDITOR = "emacs";
     };
 
     programs.fish.enable = true;

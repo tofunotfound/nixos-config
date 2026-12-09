@@ -22,6 +22,8 @@
 
       # programs
       browser = "firefox";
+
+      emacs.enable = true;
       nvim.enable = true;
 
       git.enable = true;
