@@ -32,6 +32,8 @@ in
         gdu.enable = false;
         sway.enable = false;
         vscode.enable = false;
+
+        emacs.enable = false;
       };
     };
   };
