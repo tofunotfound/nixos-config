@@ -6,7 +6,6 @@
     nixos-hardware,
     home-manager,
     stylix,
-    tele-client,
     ...
   }@inputs:
 
@@ -38,8 +37,6 @@
   inputs =
   {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
-
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     home-manager.url = "github:nix-community/home-manager/master"; 
@@ -47,9 +44,6 @@
 
     stylix.url = "github:danth/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
-
-    tele-client.url = "github:sorokin-vladimir/tele";
-    tele-client.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
 
