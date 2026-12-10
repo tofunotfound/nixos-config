@@ -28,6 +28,12 @@ in
 
         (with-eval-after-load 'org-habit
           (setq org-habit-show-habits-only-for-today nil))
+
+        (setq org-agenda-prefix-format
+          '((agenda . "%?-12t% s")
+           (todo   . "")
+           (tags   . "")
+           (search . "")))
       '';
     };
 
