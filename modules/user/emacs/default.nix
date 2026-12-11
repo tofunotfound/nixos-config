@@ -16,6 +16,7 @@ in
 
       extraConfig =
       ''
+        (setq system-time-locale "C")
         (global-visual-line-mode 1)
 
         (setq display-line-numbers-type 'visual)
@@ -34,6 +35,11 @@ in
            (todo   . "")
            (tags   . "")
            (search . "")))
+        (setq org-agenda-use-time-grid nil)
+
+        (require 'org-id)
+        (setq org-id-link-to-org-use-id 'use-existing)
+
       '';
     };
 
