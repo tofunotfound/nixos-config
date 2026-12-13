@@ -13,14 +13,21 @@ in
     {
       enable = true;
       package = pkgs.emacs-nox;
+      extraPackages = epkgs:
+      [
+        epkgs.telega
+	epkgs.nix-mode
+      ];
 
       extraConfig =
       ''
         (setq system-time-locale "C")
         (global-visual-line-mode 1)
+        (global-font-lock-mode 1)
+      	(menu-bar-mode -1)
 
         (setq display-line-numbers-type 'visual)
-	(global-display-line-numbers-mode 1)
+      	(global-display-line-numbers-mode 1)
 
         (with-eval-after-load 'org
           (add-to-list 'org-modules 'org-habit)
@@ -40,6 +47,9 @@ in
         (require 'org-id)
         (setq org-id-link-to-org-use-id 'use-existing)
 
+        (require 'telega)
+        (telega-notifications-mode 1)
+        (setq telega-use-images nil)
       '';
     };
 

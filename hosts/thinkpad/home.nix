@@ -33,7 +33,6 @@
       mpv.enable = true;
 
       discord.enable = true;
-      telegram = "desktop"; # "cli" or "desktop"
 
       opencode.enable = true;
 

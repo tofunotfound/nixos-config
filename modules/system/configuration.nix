@@ -35,9 +35,8 @@
       systemPackages = with pkgs;
       [
         home-manager
-        neovim
+        emacs
         git
-
         p7zip
         btop
       ];
