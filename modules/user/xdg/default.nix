@@ -20,8 +20,8 @@ in
       videos = "${config.home.homeDirectory}/media/videos";
       pictures = "${config.home.homeDirectory}/media/pictures";
       download = "${config.home.homeDirectory}/downloads";
-      documents = "${config.home.homeDirectory}/documents";
       publicShare = "${config.home.homeDirectory}/sync";
+      documents = null;
       desktop = null;
       templates = null;
       projects = null;
