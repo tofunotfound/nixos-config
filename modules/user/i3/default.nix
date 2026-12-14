@@ -134,7 +134,6 @@ in
           startup =
           [
             { command = "dex --autostart --environment i3"; notification = false; }
-            { command = "setxkbmap -layout 'us,ru' -option 'grp:win_space_toggle'"; always = true; notification = false; }
             { command = "-merge ~/.Xresources"; notification = false; }
           ];
         };
