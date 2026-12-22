@@ -39,5 +39,11 @@ in
       executable = true;
       source = ./scripts/brightness.sh;
     };
+
+    xdg.configFile."dunst/scripts/volume" =
+    {
+      executable = true;
+      source = ./scripts/volume.sh;
+    };
   };
 }
