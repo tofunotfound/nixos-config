@@ -111,6 +111,24 @@ in
             "${mod}+Ctrl+j" = "resize shrink height 10 px or 10 ppt";
             "${mod}+Ctrl+k" = "resize grow height 10 px or 10 ppt";
             "${mod}+Ctrl+l" = "resize grow width 10 px or 10 ppt";
+
+            "${mod}+p" = ''mode "audio"'';
+          };
+
+          modes =
+          {
+            audio =
+            {
+              "h" = run "playerctl previous && ~/.config/dunst/scripts/volume";
+              "j" = run "wpctl set-volume @DEFAULT_SINK@ 5%- && ~/.config/dunst/scripts/volume";
+              "k" = run "wpctl set-volume @DEFAULT_SINK@ 5%+ && ~/.config/dunst/scripts/volume";
+              "l" = run "playerctl next && ~/.config/dunst/scripts/volume";
+              "space" = run "playerctl play-pause && ~/.config/dunst/scripts/volume";
+
+              "Escape" = ''mode "default"'';
+              "Return" = ''mode "default"'';
+              "${mod}+p" = ''mode "default"'';
+            };
           };
 
           bars = lib.mkForce [ ];
