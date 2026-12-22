@@ -19,6 +19,8 @@ in
 
           let
             mod = "Mod4";
+
+            run = cmd: "exec --no-startup-id ${cmd}";
           in
 
         {
@@ -62,8 +64,8 @@ in
             "${mod}+Shift+9" = "move container to workspace number 9";
             "${mod}+Shift+0" = "move container to workspace number 10";
 
-            "${mod}+Return" = "exec st";
-            "${mod}+Shift+Return" = "exec kitty";
+            "${mod}+Return" = run "st";
+            "${mod}+Shift+Return" = run "kitty";
             #"${mod}+Return" = "exec i3-sensible-terminal";
 
             "${mod}+q" = "kill";
@@ -76,57 +78,39 @@ in
             "${mod}+f" = "floating toggle";
 
             "${mod}+Shift+r" = "restart";
-            "${mod}+Shift+e" = "exec i3-nagbar -t \"Warning\" -m \"EXIT??\" -B \"Yes\" \"i3-msg exit\"";
+            "${mod}+Shift+e" = run "i3-nagbar -t \"Warning\" -m \"EXIT??\" -B \"Yes\" \"i3-msg exit\"";
 
-            "${mod} + comma" = "exec rofi -show drun";
-            "${mod} + o" = "exec ~/.config/rofi/scripts/calendar";
-            "${mod} + b" = "exec FORCE_BATTERY=1 ~/.config/dunst/scripts/battery";
+            "${mod} + comma" = run "rofi -show drun";
+            "${mod} + o" = run "~/.config/rofi/scripts/calendar";
+            "${mod} + b" = run "FORCE_BATTERY=1 ~/.config/dunst/scripts/battery";
 
-            "Print" = "exec bash -c 'maim -s -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
-            "Shift+Print" = "exec bash -c 'maim -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
+            "Print" = run "bash -c 'maim -s -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
+            "Shift+Print" = run "bash -c 'maim -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
 
-            "${mod}+x" = "exec warpd --hint";
-            "${mod}+c" = "exec warpd --normal";
-            "${mod}+g" = "exec warpd --grid";
+            "${mod}+x" = run "warpd --hint";
+            "${mod}+c" = run "warpd --normal";
+            "${mod}+g" = run "warpd --grid";
 
-            "XF86AudioRaiseVolume" = "exec wpctl set-volume @DEFAULT_SINK@ 5%+ && ~/.config/dunst/scripts/volume";
-            "XF86AudioLowerVolume" = "exec wpctl set-volume @DEFAULT_SINK@ 5%- && ~/.config/dunst/scripts/volume";
-            "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_SINK@ toggle && ~/.config/dunst/scripts/volume";
-            "XF86AudioMicMute" = "exec wpctl set-mute @DEFAULT_SOURCE@ toggle";
+            "XF86AudioRaiseVolume" = run "wpctl set-volume @DEFAULT_SINK@ 5%+ && ~/.config/dunst/scripts/volume";
+            "XF86AudioLowerVolume" = run "wpctl set-volume @DEFAULT_SINK@ 5%- && ~/.config/dunst/scripts/volume";
+            "XF86AudioMute" = run "wpctl set-mute @DEFAULT_SINK@ toggle && ~/.config/dunst/scripts/volume";
+            "XF86AudioMicMute" = run "wpctl set-mute @DEFAULT_SOURCE@ toggle";
 
-            "XF86MonBrightnessUp" = "exec brightnessctl set +5% && ~/.config/dunst/scripts/brightness";
-            "XF86MonBrightnessDown" = "exec brightnessctl set 5%- && ~/.config/dunst/scripts/brightness";
-            "XF86Display" = ''exec sh -c '[ "$(brightnessctl get)" -gt 0 ] && brightnessctl get > /tmp/brightness_back && brightnessctl set 0 || brightnessctl set "$(cat /tmp/brightness_back)"' && ~/.config/dunst/scripts/brightness'';
+            "XF86MonBrightnessUp" = run "brightnessctl set +5% && ~/.config/dunst/scripts/brightness";
+            "XF86MonBrightnessDown" = run "brightnessctl set 5%- && ~/.config/dunst/scripts/brightness";
+            "XF86Display" = run ''sh -c '[ "$(brightnessctl get)" -gt 0 ] && brightnessctl get > /tmp/brightness_back && brightnessctl set 0 || brightnessctl set "$(cat /tmp/brightness_back)"' && ~/.config/dunst/scripts/brightness'';
 
-            "XF86AudioNext" = "exec playerctl next";
-            "XF86AudioPrev" = "exec playerctl previous";
-            "XF86AudioPlay" = "exec playerctl play-pause";
+            "XF86AudioNext" = run "playerctl next";
+            "XF86AudioPrev" = run "playerctl previous";
+            "XF86AudioPlay" = run "playerctl play-pause";
           };
 
           keybindings =
           {
-            "${mod}+p" = ''exec ~/.config/dunst/scripts/volume-live start, mode "audio"'';
-
             "${mod}+Ctrl+h" = "resize shrink width 10 px or 10 ppt";
             "${mod}+Ctrl+j" = "resize shrink height 10 px or 10 ppt";
             "${mod}+Ctrl+k" = "resize grow height 10 px or 10 ppt";
             "${mod}+Ctrl+l" = "resize grow width 10 px or 10 ppt";
-          };
-
-          modes =
-          {
-            audio =
-            {
-              "h" = "exec playerctl previous";
-              "j" = "exec wpctl set-volume @DEFAULT_SINK@ 5%-";
-              "k" = "exec wpctl set-volume @DEFAULT_SINK@ 5%+";
-              "l" = "exec playerctl next";
-              "space" = "exec playerctl play-pause";
-
-              "Escape" = ''exec ~/.config/dunst/scripts/volume-live stop, mode "default"'';
-              "Return" = ''exec ~/.config/dunst/scripts/volume-live stop, mode "default"'';
-              "${mod}+p" = ''exec ~/.config/dunst/scripts/volume-live stop, mode "default"'';
-            };
           };
 
           bars = lib.mkForce [ ];
