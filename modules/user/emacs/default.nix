@@ -40,6 +40,11 @@ in
 
         (setq display-line-numbers-type 'visual)
       	(global-display-line-numbers-mode 1)
+        (fido-vertical-mode 1)
+        (setq completion-styles '(basic partial-completion flex))
+
+        (with-eval-after-load 'icomplete
+          (define-key icomplete-minibuffer-map (kbd "TAB") 'icomplete-force-complete))
 
         (with-eval-after-load 'org
           (add-to-list 'org-modules 'org-habit)
