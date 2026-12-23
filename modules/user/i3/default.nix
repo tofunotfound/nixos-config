@@ -64,9 +64,8 @@ in
             "${mod}+Shift+9" = "move container to workspace number 9";
             "${mod}+Shift+0" = "move container to workspace number 10";
 
-            "${mod}+Return" = run "st";
-            "${mod}+Shift+Return" = run "kitty";
-            #"${mod}+Return" = "exec i3-sensible-terminal";
+            "${mod}+Return" = run "emacsclient -c -n";
+            "${mod}+Shift+Return" = run "st";
 
             "${mod}+q" = "kill";
             "${mod}+n" = "split v";

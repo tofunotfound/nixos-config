@@ -12,11 +12,12 @@ in
     programs.emacs =
     {
       enable = true;
-      package = pkgs.emacs-nox;
+      package = pkgs.emacs;
       extraPackages = epkgs:
       [
         epkgs.telega
-	epkgs.nix-mode
+        epkgs.vterm
+      	epkgs.nix-mode
       ];
 
       extraConfig =
@@ -25,6 +26,17 @@ in
         (global-visual-line-mode 1)
         (global-font-lock-mode 1)
       	(menu-bar-mode -1)
+        (tool-bar-mode -1)
+        (scroll-bar-mode -1)
+        (tooltip-mode -1)
+
+        (setq inhibit-startup-screen t
+              redisplay-dont-pause t
+              fast-but-imprecise-scrolling t
+              gc-cons-threshold (* 50 1000 1000))
+
+        (set-face-attribute 'default nil :height 140)
+        (load-theme 'modus-vivendi t)
 
         (setq display-line-numbers-type 'visual)
       	(global-display-line-numbers-mode 1)
@@ -49,7 +61,6 @@ in
 
         (require 'telega)
         (telega-notifications-mode 1)
-        (setq telega-use-images nil)
       '';
     };
 
@@ -57,6 +68,7 @@ in
     {
       enable = true;
       defaultEditor = true;
+      client.enable = true;
     };
   };
 }
