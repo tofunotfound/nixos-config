@@ -68,6 +68,7 @@ in
     {
       enable = true;
       defaultEditor = true;
+      startWithUserSession = "graphical";
       client.enable = true;
     };
   };
