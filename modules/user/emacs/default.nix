@@ -61,6 +61,7 @@ in
 
         (require 'telega)
         (telega-notifications-mode 1)
+        (setq telega-use-images t)
       '';
     };
 
