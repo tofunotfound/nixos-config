@@ -20,18 +20,25 @@ in
         telega
         
         vterm
+        magit
 
         vertico
         orderless
         indent-bars
+        dashboard
       ];
 
       extraConfig =
       ''
+        (setq inhibit-startup-screen t
+          redisplay-dont-pause t
+          fast-but-imprecise-scrolling t
+          gc-cons-threshold (* 50 1000 1000))
+
         (setq system-time-locale "C")
         (global-visual-line-mode 1)
         (global-font-lock-mode 1)
-      	(menu-bar-mode -1)
+        (menu-bar-mode -1)
         (tool-bar-mode -1)
         (scroll-bar-mode -1)
         (tooltip-mode -1)
@@ -48,19 +55,27 @@ in
           (completion-styles '(orderless basic))
           (completion-category-overrides '((file (styles basic partial-completion)))))
 
-        (setq inhibit-startup-screen t
-              redisplay-dont-pause t
-              fast-but-imprecise-scrolling t
-              gc-cons-threshold (* 50 1000 1000))
+        (use-package magit
+          :ensure nil
+          :bind ("C-x g" . magit-status))
+
+        (setq display-line-numbers-type 'visual)
+        (global-display-line-numbers-mode 1)
+
+        (use-package dashboard
+          :ensure nil
+          :config
+          (setq dashboard-startup-banner 3)
+          (setq dashboard-set-heading-icons nil)
+          (setq dashboard-set-file-icons nil)
+          (setq dashboard-center-content t)
+          (setq dashboard-vertically-center-content t)
+          (setq dashboard-items '((projects . 5)))
+          (add-hook 'dashboard-mode-hook (lambda () (display-line-numbers-mode -1)))
+          (dashboard-setup-startup-hook))
 
         (set-face-attribute 'default nil :height 140)
         (load-theme 'modus-vivendi t)
-
-        (setq display-line-numbers-type 'visual)
-      	(global-display-line-numbers-mode 1)
-
-        (with-eval-after-load 'icomplete
-          (define-key icomplete-minibuffer-map (kbd "TAB") 'icomplete-force-complete))
 
         (with-eval-after-load 'org
           (add-to-list 'org-modules 'org-habit)
@@ -83,6 +98,8 @@ in
         (require 'telega)
         (telega-notifications-mode 1)
         (setq telega-use-images t)
+
+        (keymap-global-set "C-c t" 'vterm-other-window)
       '';
     };
 
