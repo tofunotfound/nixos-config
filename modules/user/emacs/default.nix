@@ -13,11 +13,17 @@ in
     {
       enable = true;
       package = pkgs.emacs;
-      extraPackages = epkgs:
+      extraPackages = epkgs: with epkgs;
       [
-        epkgs.telega
-        epkgs.vterm
-      	epkgs.nix-mode
+        nix-mode
+
+        telega
+        
+        vterm
+
+        vertico
+        orderless
+        indent-bars
       ];
 
       extraConfig =
@@ -30,6 +36,18 @@ in
         (scroll-bar-mode -1)
         (tooltip-mode -1)
 
+        (use-package indent-bars
+          :hook (prog-mode . indent-bars-mode))
+
+        (use-package vertico
+          :init
+          (vertico-mode 1))
+
+        (use-package orderless
+          :custom
+          (completion-styles '(orderless basic))
+          (completion-category-overrides '((file (styles basic partial-completion)))))
+
         (setq inhibit-startup-screen t
               redisplay-dont-pause t
               fast-but-imprecise-scrolling t
@@ -40,8 +58,6 @@ in
 
         (setq display-line-numbers-type 'visual)
       	(global-display-line-numbers-mode 1)
-        (fido-vertical-mode 1)
-        (setq completion-styles '(basic partial-completion flex))
 
         (with-eval-after-load 'icomplete
           (define-key icomplete-minibuffer-map (kbd "TAB") 'icomplete-force-complete))
