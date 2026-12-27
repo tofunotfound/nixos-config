@@ -22,6 +22,7 @@
       tmux.enable = true;
       torrent.enable = true;
       steam.enable = true;
+      soloist.enable = true;
 
       # wm
       i3.enable = true;

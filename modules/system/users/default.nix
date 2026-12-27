@@ -15,7 +15,7 @@ in
     users.users.${cfg} =
     {
       isNormalUser = true;
-      extraGroups = [ "networkmanager" "wheel" ];
+      extraGroups = [ "networkmanager" "wheel" "pipewire" ];
     };
 
     home-manager.users.${cfg} =

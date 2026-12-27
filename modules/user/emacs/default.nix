@@ -26,6 +26,13 @@ in
         orderless
         indent-bars
         dashboard
+
+        (epkgs.trivialBuild
+        {
+          pname = "soloist-panel";
+          version = "unstable";
+          src = ./lisp/soloist-panel.el;
+        })
       ];
 
       extraConfig =
@@ -35,7 +42,6 @@ in
           fast-but-imprecise-scrolling t
           gc-cons-threshold (* 50 1000 1000))
 
-        (setq system-time-locale "C")
         (global-visual-line-mode 1)
         (global-font-lock-mode 1)
         (menu-bar-mode -1)
@@ -98,6 +104,8 @@ in
         (require 'telega)
         (telega-notifications-mode 1)
         (setq telega-use-images t)
+
+        (require 'soloist-panel)
 
         (keymap-global-set "C-c t" 'vterm-other-window)
       '';
