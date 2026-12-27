@@ -31,7 +31,12 @@ in
         {
           pname = "soloist-panel";
           version = "unstable";
-          src = ./lisp/soloist-panel.el;
+          
+          src = pkgs.fetchurl
+          {
+            url =  "https://raw.githubusercontent.com/tofunotfound/soloist-panel/main/soloist-panel.el";
+            hash = "sha256-oLi4r7QLgXJrTT7ZGVc8AX2hZs7VuNd4gV+CyPtY+uQ=";
+          };
         })
       ];
 
