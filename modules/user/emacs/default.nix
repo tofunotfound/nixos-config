@@ -23,12 +23,14 @@ in
           telega
           magit
           vterm
-
-          vertico
-          orderless
-          rainbow-delimiters
           dashboard
 
+          rainbow-delimiters
+          vertico
+          orderless
+
+          avy
+          
           evil
           evil-collection
 
@@ -123,7 +125,6 @@ in
         (require 'evil-collection)
         (evil-collection-init)
 
-
         (let ((tmp (expand-file-name "tmp/" user-emacs-directory)))
           (make-directory tmp t)
           (setq backup-directory-alist `((".*" . ,tmp))
@@ -133,6 +134,17 @@ in
         (use-package rainbow-delimiters
           :ensure t
           :hook (prog-mode . rainbow-delimiters-mode))
+
+        (use-package avy
+          :ensure t
+          :after evil
+          :config
+          (setq avy-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
+          
+          (define-key evil-normal-state-map (kbd "g s s") 'avy-goto-char-timer)
+          (define-key evil-normal-state-map (kbd "g s l") 'avy-goto-line)
+          (define-key evil-visual-state-map (kbd "g s s") 'avy-goto-char-timer)
+          (define-key evil-visual-state-map (kbd "g s l") 'avy-goto-line))
       '';
     };
 
