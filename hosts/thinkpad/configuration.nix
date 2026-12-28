@@ -1,10 +1,8 @@
 { ... }:
 
 {
-  config =
-  {
-    systemSettings =
-    {
+  config = {
+    systemSettings = {
       # user
       user = "tofu";
       hostname = "laptop";
@@ -28,8 +26,7 @@
       i3.enable = true;
 
       # theme
-      stylix =
-      {
+      stylix = {
         enable = true;
       };
     };

@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.userSettings.nvim;
@@ -7,21 +12,17 @@ in
 {
   options.userSettings.nvim.enable = lib.mkEnableOption "nvim settings";
 
-  config = lib.mkIf cfg.enable
-  {
-    home.packages = with pkgs;
-    [
+  config = lib.mkIf cfg.enable {
+    home.packages = with pkgs; [
       ripgrep
       fd
       zk
     ];
 
-    programs.neovim =
-    {
+    programs.neovim = {
       enable = true;
 
-      plugins = with pkgs.vimPlugins;
-      [
+      plugins = with pkgs.vimPlugins; [
         telescope-nvim
         render-markdown-nvim
         nvim-web-devicons
@@ -32,8 +33,7 @@ in
         indent-blankline-nvim
       ];
 
-      initLua =
-      ''
+      initLua = ''
         vim.opt.linebreak = true
 
         vim.opt.number = true

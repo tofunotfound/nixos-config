@@ -1,16 +1,22 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  config =
-  {
+  config = {
     time.timeZone = "Europe/Minsk";
     i18n.defaultLocale = "ru_RU.UTF-8";
 
-    nix.settings =
-    {
+    nix.settings = {
       trusted-users = [ "@wheel" ];
 
-      experimental-features = [ "nix-command" "flakes" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
 
       max-jobs = "auto";
       cores = 0;
@@ -30,10 +36,8 @@
 
     nixpkgs.config.allowUnfree = true;
 
-    environment =
-    {
-      systemPackages = with pkgs;
-      [
+    environment = {
+      systemPackages = with pkgs; [
         home-manager
         emacs
         git
@@ -48,8 +52,7 @@
     environment.shells = [ pkgs.fish ];
     users.defaultUserShell = pkgs.fish;
 
-    boot =
-    {
+    boot = {
       loader.systemd-boot.enable = true;
       loader.efi.canTouchEfiVariables = true;
       kernelPackages = pkgs.linuxPackages_latest;

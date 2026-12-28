@@ -7,10 +7,8 @@ in
 {
   options.systemSettings.bluetooth.enable = lib.mkEnableOption "enable bluetooth";
 
-  config = lib.mkIf cfg.enable
-  {
-    hardware.bluetooth =
-    {
+  config = lib.mkIf cfg.enable {
+    hardware.bluetooth = {
       enable = true;
     };
   };

@@ -1,8 +1,7 @@
 { config, lib, ... }:
 
 {
-  config =
-  {
+  config = {
     services.openssh.enable = true;
   };
 }

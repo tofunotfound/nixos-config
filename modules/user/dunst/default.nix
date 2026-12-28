@@ -7,16 +7,12 @@ in
 {
   options.userSettings.dunst.enable = lib.mkEnableOption "enable dunst";
 
-  config = lib.mkIf cfg.enable
-  {
-    services.dunst =
-    {
+  config = lib.mkIf cfg.enable {
+    services.dunst = {
       enable = true;
 
-      settings =
-      {
-        global =
-        {
+      settings = {
+        global = {
           origin = "top-right";
           offset = "10x10";
           width = 300;
@@ -28,20 +24,17 @@ in
       };
     };
 
-    xdg.configFile."dunst/scripts/battery" =
-    {
+    xdg.configFile."dunst/scripts/battery" = {
       executable = true;
       source = ./scripts/battery.sh;
     };
 
-    xdg.configFile."dunst/scripts/brightness" =
-    {
+    xdg.configFile."dunst/scripts/brightness" = {
       executable = true;
       source = ./scripts/brightness.sh;
     };
 
-    xdg.configFile."dunst/scripts/volume" =
-    {
+    xdg.configFile."dunst/scripts/volume" = {
       executable = true;
       source = ./scripts/volume.sh;
     };

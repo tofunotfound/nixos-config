@@ -7,12 +7,10 @@ in
 {
   options.userSettings.xdg.enable = lib.mkEnableOption "enable xdg user dirs";
 
-  config = lib.mkIf cfg.enable
-  {
+  config = lib.mkIf cfg.enable {
     xdg.enable = true;
 
-    xdg.userDirs =
-    {
+    xdg.userDirs = {
       enable = true;
       createDirectories = true;
 
@@ -26,8 +24,7 @@ in
       templates = null;
       projects = null;
 
-      extraConfig =
-      {
+      extraConfig = {
         XDG_SCREENSHOT_DIR = "${config.home.homeDirectory}/media/screenshots";
         XDG_NOTES_DIR = "${config.home.homeDirectory}/notes";
       };

@@ -7,19 +7,14 @@ in
 {
   options.userSettings.fastfetch.enable = lib.mkEnableOption "enable fastfetch";
 
-  config = lib.mkIf cfg.enable
-  {
-    programs.fastfetch =
-    {
+  config = lib.mkIf cfg.enable {
+    programs.fastfetch = {
       enable = true;
 
-      settings =
-      {
-        logo =
-        {
+      settings = {
+        logo = {
           source = "NixOS2";
-          padding =
-          {
+          padding = {
             left = 2;
             right = 2;
           };
@@ -27,8 +22,7 @@ in
 
         display.disableLinewrap = true;
 
-        modules =
-        [
+        modules = [
           {
             type = "os";
             format = "{name} {version}";

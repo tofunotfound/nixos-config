@@ -1,27 +1,27 @@
-{ config, lib, inputs, ... }:
+{
+  config,
+  lib,
+  inputs,
+  ...
+}:
 
 let
   cfg = config.systemSettings.user;
 in
 
 {
-  imports =
-  [
+  imports = [
     ./configuration.nix
     ./hardware-configuration.nix
     ../../modules/system
   ];
 
-  config =
-  {
-    home-manager =
-    {
+  config = {
+    home-manager = {
       extraSpecialArgs = { inherit inputs; };
 
-      users.${cfg} =
-      {
-        imports =
-        [
+      users.${cfg} = {
+        imports = [
           ./home.nix
           ../../modules/user
         ];

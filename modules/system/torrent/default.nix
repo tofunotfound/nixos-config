@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.systemSettings.torrent;
@@ -7,26 +12,22 @@ in
 {
   options.systemSettings.torrent.enable = lib.mkEnableOption "enable transmission torrent";
 
-  config = lib.mkIf cfg.enable
-  {
+  config = lib.mkIf cfg.enable {
     users.users.tofu.extraGroups = [ "transmission" ];
 
-    systemd.tmpfiles.rules =
-    [
+    systemd.tmpfiles.rules = [
       "d /srv/torrents 0775 transmission transmission -"
       "d /srv/torrents/downloads 0775 transmission transmission -"
       "d /srv/torrents/incomplete 0775 transmission transmission -"
       "d /srv/torrents/watch 0775 transmission transmission -"
     ];
-    services.transmission =
-    {
+    services.transmission = {
       enable = true;
       package = pkgs.transmission_4;
 
       openPeerPorts = true;
 
-      settings =
-      {
+      settings = {
         download-dir = "/srv/torrents/downloads";
         incomplete-dir = "/srv/torrents/incomplete";
         incomplete-dir-enabled = true;
@@ -61,8 +62,7 @@ in
       };
     };
 
-    environment.systemPackages = with pkgs;
-    [
+    environment.systemPackages = with pkgs; [
       stig
     ];
   };

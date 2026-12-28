@@ -1,17 +1,15 @@
 {
-  outputs =
-  {
-    self,
-    nixpkgs,
-    nixos-hardware,
-    home-manager,
-    stylix,
-    ...
-  }@inputs:
+  outputs = {
+      self,
+      nixpkgs,
+      nixos-hardware,
+      home-manager,
+      stylix,
+      ...
+    }@inputs:
 
     let
-      commonModules =
-      [
+      commonModules = [
         { _module.args = { inherit inputs; }; }
 
         home-manager.nixosModules.home-manager
@@ -20,13 +18,10 @@
     in
 
     {
-      nixosConfigurations =
-      {
-        thinkpad = nixpkgs.lib.nixosSystem
-        {
+      nixosConfigurations = {
+        thinkpad = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          modules = commonModules ++
-          [
+          modules = commonModules ++ [
             ./hosts/thinkpad
             nixos-hardware.nixosModules.lenovo-thinkpad-t480
           ];
@@ -34,16 +29,14 @@
       };
     };
 
-  inputs =
-  {
+  inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
-    home-manager.url = "github:nix-community/home-manager/master"; 
+    home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     stylix.url = "github:danth/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
-

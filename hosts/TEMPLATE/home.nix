@@ -1,10 +1,8 @@
 { ... }:
 
 {
-  config =
-  {
-    userSettings =
-    {
+  config = {
+    userSettings = {
       # user
       nickname = "nixos";
       email = "nixos@email.com";
@@ -12,8 +10,7 @@
       # setup
       st.enable = true;
       kitty.enable = true;
-      shell =
-      {
+      shell = {
         enable = true;
         apps.enable = true;
         extraApps.enable = true;

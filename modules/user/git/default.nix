@@ -5,31 +5,24 @@ let
 in
 
 {
-  options.userSettings =
-  {
-     git.enable = lib.mkEnableOption "enable git settings";
+  options.userSettings = {
+    git.enable = lib.mkEnableOption "enable git settings";
 
-     email = lib.mkOption
-     {
-       type = lib.types.str;
-     };
+    email = lib.mkOption {
+      type = lib.types.str;
+    };
 
-     nickname = lib.mkOption
-     {
-       type = lib.types.str;
-     };
+    nickname = lib.mkOption {
+      type = lib.types.str;
+    };
   };
 
-  config = lib.mkIf cfg.git.enable
-  {
-    programs.git =
-    {
+  config = lib.mkIf cfg.git.enable {
+    programs.git = {
       enable = true;
 
-      settings =
-      {
-        user =
-        {
+      settings = {
+        user = {
           name = cfg.nickname;
           email = cfg.email;
         };

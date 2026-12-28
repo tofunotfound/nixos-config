@@ -1,4 +1,10 @@
-{ config, osConfig, lib, pkgs, ... }:
+{
+  config,
+  osConfig,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.userSettings.polybar;
@@ -8,7 +14,13 @@ let
     if stylix then
       let
         inherit (config.lib.stylix.colors.withHashtag)
-          base00 base01 base04 base05 base08 base0D;
+          base00
+          base01
+          base04
+          base05
+          base08
+          base0D
+          ;
       in
       {
         background = base01;
@@ -34,12 +46,9 @@ let
         black = "#000000";
       };
 
-  font =
-    if stylix then config.stylix.fonts.monospace.name
-    else "JetBrainsMono Nerd Font";
+  font = if stylix then config.stylix.fonts.monospace.name else "JetBrainsMono Nerd Font";
 
-  package = pkgs.polybar.override
-  {
+  package = pkgs.polybar.override {
     i3Support = true;
     pulseSupport = true;
   };
@@ -48,27 +57,25 @@ in
 {
   options.userSettings.polybar.enable = lib.mkEnableOption "enable polybar";
 
-  config = lib.mkIf cfg.enable
-  {
-    xsession.windowManager.i3.config.startup = lib.mkIf osConfig.systemSettings.i3.enable
-    [
-      { command = "systemctl --user restart polybar.service"; always = true; notification = false; }
+  config = lib.mkIf cfg.enable {
+    xsession.windowManager.i3.config.startup = lib.mkIf osConfig.systemSettings.i3.enable [
+      {
+        command = "systemctl --user restart polybar.service";
+        always = true;
+        notification = false;
+      }
     ];
 
-    services.polybar =
-    {
+    services.polybar = {
       enable = true;
       inherit package;
 
-      script =
-      ''
+      script = ''
         polybar main &
       '';
 
-      settings =
-      {
-        "bar/main" =
-        {
+      settings = {
+        "bar/main" = {
           width = "100%";
           height = "30";
           radius = 0;
@@ -93,8 +100,7 @@ in
           modules-right = "cpu memory pulseaudio battery0 battery1 network";
         };
 
-        "module/i3" =
-        {
+        "module/i3" = {
           type = "internal/i3";
           format = "<label-state> <label-mode>";
           index-sort = true;
@@ -124,8 +130,7 @@ in
           label-urgent-padding = 2;
         };
 
-        "module/date" =
-        {
+        "module/date" = {
           type = "internal/date";
           interval = 1;
           date = "%a %d %b %Y";
@@ -135,8 +140,7 @@ in
           label = "%time%  %date%";
         };
 
-        "module/cpu" =
-        {
+        "module/cpu" = {
           type = "internal/cpu";
           interval = 1;
           warn-percentage = 76;
@@ -147,8 +151,7 @@ in
           label-warn-foreground = colors.warning;
         };
 
-        "module/memory" =
-        {
+        "module/memory" = {
           type = "internal/memory";
           interval = 2;
           warn-percentage = 90;
@@ -157,8 +160,7 @@ in
           label-warn-foreground = colors.warning;
         };
 
-        "module/pulseaudio" =
-        {
+        "module/pulseaudio" = {
           type = "internal/pulseaudio";
           format-volume = "<ramp-volume> <label-volume>";
           format-muted = "<label-muted>";
@@ -170,8 +172,7 @@ in
           label-muted-foreground = colors.warning;
         };
 
-        "module/battery0" =
-        {
+        "module/battery0" = {
           type = "internal/battery";
           battery = "BAT0";
           adapter = "AC";
@@ -199,8 +200,7 @@ in
           label-low-foreground = colors.critical;
         };
 
-        "module/battery1" =
-        {
+        "module/battery1" = {
           type = "internal/battery";
           battery = "BAT1";
           adapter = "AC";
@@ -228,8 +228,8 @@ in
           label-low-foreground = colors.critical;
         };
 
-        "module/network" =
-        { type = "internal/network";
+        "module/network" = {
+          type = "internal/network";
           interface-type = "wireless";
           interval = 3;
           format-connected = "<ramp-signal>";

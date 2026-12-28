@@ -1,10 +1,8 @@
 { ... }:
 
 {
-  config =
-  {
-    systemSettings =
-    {
+  config = {
+    systemSettings = {
       # user
       user = "nixos";
       hostname = "nixos";
@@ -30,12 +28,10 @@
       i3.enable = true;
 
       # theme
-      stylix =
-      {
+      stylix = {
         enable = true;
 
-        fonts =
-        {
+        fonts = {
           default = 15;
           term = 20;
         };

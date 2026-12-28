@@ -7,16 +7,12 @@ in
 {
   options.userSettings.stylix.enable = lib.mkEnableOption "enable stylix for user";
 
-  config= lib.mkIf cfg.enable
-  {
-    stylix =
-    {
+  config = lib.mkIf cfg.enable {
+    stylix = {
       polarity = "dark";
 
-      targets =
-      {
-        firefox =
-        {
+      targets = {
+        firefox = {
           profileNames = [ "default" ];
           colorTheme.enable = true;
         };

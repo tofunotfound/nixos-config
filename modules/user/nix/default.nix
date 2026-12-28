@@ -1,10 +1,8 @@
 { ... }:
 
 {
-  config =
-  {
-    xdg.configFile."nixpkgs/config.nix" =
-    {
+  config = {
+    xdg.configFile."nixpkgs/config.nix" = {
       text = "{ allowUnfree = true; }";
     };
 

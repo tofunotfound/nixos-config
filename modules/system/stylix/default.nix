@@ -1,25 +1,26 @@
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   cfg = config.systemSettings.stylix;
 in
 
 {
-  options.systemSettings =
-  {
+  options.systemSettings = {
     stylix.enable = lib.mkEnableOption "enable stylix";
-    stylix =
-    {
-      fonts =
-      {
-        default = lib.mkOption
-        {
+    stylix = {
+      fonts = {
+        default = lib.mkOption {
           type = lib.types.int;
           default = 15;
         };
 
-        term = lib.mkOption
-        {
+        term = lib.mkOption {
           type = lib.types.int;
           default = 20;
         };
@@ -27,14 +28,11 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable
-  {
-    stylix =
-    {
+  config = lib.mkIf cfg.enable {
+    stylix = {
       enable = true;
 
-      base16Scheme =
-      {
+      base16Scheme = {
         base00 = "000000";
         base01 = "181122";
         base02 = "261a34";
@@ -53,33 +51,27 @@ in
         base0F = "f472b6";
       };
 
-      fonts =
-      {
-        sizes =
-        {
+      fonts = {
+        sizes = {
           applications = cfg.fonts.default;
           desktop = cfg.fonts.default;
           popups = cfg.fonts.default;
           terminal = cfg.fonts.default;
         };
 
-        monospace =
-        {
+        monospace = {
           package = pkgs.nerd-fonts.jetbrains-mono;
           name = "JetBrainsMono Nerd Font";
         };
-        sansSerif =
-        {
+        sansSerif = {
           package = pkgs.nerd-fonts.jetbrains-mono;
           name = "JetBrainsMono Nerd Font";
         };
-        serif =
-        {
+        serif = {
           package = pkgs.nerd-fonts.jetbrains-mono;
           name = "JetBrainsMono Nerd Font";
         };
-        emoji =
-        {
+        emoji = {
           package = pkgs.noto-fonts-color-emoji;
           name = "Noto Color Emoji";
         };
