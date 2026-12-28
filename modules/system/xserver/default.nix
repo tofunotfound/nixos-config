@@ -1,6 +1,5 @@
 {
   config,
-  osConfig,
   lib,
   pkgs,
   ...
@@ -25,13 +24,9 @@ in
 
         dpi = cfg.dpi;
 
-        displayManager.sessionCommands = ''
-          ${pkgs.snixembed}/bin/snixembed &
-        '';
-
         xkb = {
           layout = "us,ru";
-          options = "grp:win_space_toggle";
+          options = "grp:win_space_toggle,caps:escape,altwin:prtsc_rwin";
         };
       };
     };
