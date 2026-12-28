@@ -71,6 +71,7 @@ in
           :bind ("C-x g" . magit-status))
 
         (global-visual-line-mode 1)
+        (global-visual-line-mode 1)
         (setq display-line-numbers-type 'visual)
         (global-display-line-numbers-mode 1)
 
@@ -116,6 +117,7 @@ in
         (setq evil-want-integration t)
         (setq evil-want-keybinding nil)
         (setq evil-disable-insert-state-bindings t)
+        (setq evil-respect-visual-line-mode t)
 
         (setq evil-undo-system 'undo-redo)
 
