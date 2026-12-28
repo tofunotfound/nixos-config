@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.userSettings.emacs;
@@ -7,55 +12,48 @@ in
 {
   options.userSettings.emacs.enable = lib.mkEnableOption "enable emacs";
 
-  config = lib.mkIf cfg.enable
-  {
-    programs.emacs =
-    {
+  config = lib.mkIf cfg.enable {
+    programs.emacs = {
       enable = true;
       package = pkgs.emacs;
-      extraPackages = epkgs: with epkgs;
-      [
-        nix-mode
+      extraPackages =
+        epkgs: with epkgs; [
+          nix-mode
 
-        telega
-        
-        vterm
-        magit
+          telega
+          magit
+          vterm
 
-        vertico
-        orderless
-        indent-bars
-        dashboard
+          vertico
+          orderless
+          rainbow-delimiters
+          dashboard
 
-        (epkgs.trivialBuild
-        {
-          pname = "soloist-panel";
-          version = "unstable";
-          
-          src = pkgs.fetchurl
-          {
-            url =  "https://raw.githubusercontent.com/tofunotfound/soloist-panel/main/soloist-panel.el";
-            hash = "sha256-oLi4r7QLgXJrTT7ZGVc8AX2hZs7VuNd4gV+CyPtY+uQ=";
-          };
-        })
-      ];
+          evil
+          evil-collection
 
-      extraConfig =
-      ''
+          (epkgs.trivialBuild {
+            pname = "soloist-panel";
+            version = "unstable";
+
+            src = pkgs.fetchurl {
+              url = "https://raw.githubusercontent.com/tofunotfound/soloist-panel/main/soloist-panel.el";
+              hash = "sha256-oLi4r7QLgXJrTT7ZGVc8AX2hZs7VuNd4gV+CyPtY+uQ=";
+            };
+          })
+        ];
+
+      extraConfig = ''
         (setq inhibit-startup-screen t
           redisplay-dont-pause t
           fast-but-imprecise-scrolling t
           gc-cons-threshold (* 50 1000 1000))
 
-        (global-visual-line-mode 1)
         (global-font-lock-mode 1)
         (menu-bar-mode -1)
         (tool-bar-mode -1)
         (scroll-bar-mode -1)
         (tooltip-mode -1)
-
-        (use-package indent-bars
-          :hook (prog-mode . indent-bars-mode))
 
         (use-package vertico
           :init
@@ -70,6 +68,7 @@ in
           :ensure nil
           :bind ("C-x g" . magit-status))
 
+        (global-visual-line-mode 1)
         (setq display-line-numbers-type 'visual)
         (global-display-line-numbers-mode 1)
 
@@ -112,12 +111,32 @@ in
 
         (require 'soloist-panel)
 
-        (keymap-global-set "C-c t" 'vterm-other-window)
+        (setq evil-want-integration t)
+        (setq evil-want-keybinding nil)
+        (setq evil-disable-insert-state-bindings t)
+
+        (setq evil-undo-system 'undo-redo)
+
+        (require 'evil)
+        (evil-mode 1)
+
+        (require 'evil-collection)
+        (evil-collection-init)
+
+
+        (let ((tmp (expand-file-name "tmp/" user-emacs-directory)))
+          (make-directory tmp t)
+          (setq backup-directory-alist `((".*" . ,tmp))
+                auto-save-file-name-transforms `((".*" ,tmp t))
+                lock-file-name-transforms `((".*" ,tmp t))))
+
+        (use-package rainbow-delimiters
+          :ensure t
+          :hook (prog-mode . rainbow-delimiters-mode))
       '';
     };
 
-    services.emacs =
-    {
+    services.emacs = {
       enable = true;
       defaultEditor = true;
       startWithUserSession = "graphical";
