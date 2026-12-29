@@ -18,6 +18,12 @@ in
       package = pkgs.emacs;
       extraPackages =
         epkgs: with epkgs; [
+          mood-line
+          
+          yaml-mode
+          toml-mode
+          ssh-config-mode
+          markdown-mode
           nix-mode
 
           telega
@@ -28,10 +34,14 @@ in
           rainbow-delimiters
           vertico
           orderless
+          olivetti
 
           avy
+
+          org-appear
           
           evil
+          evil-org
           evil-collection
 
           (epkgs.trivialBuild {
@@ -50,6 +60,10 @@ in
           redisplay-dont-pause t
           fast-but-imprecise-scrolling t
           gc-cons-threshold (* 50 1000 1000))
+
+        (use-package mood-line
+          :config
+          (mood-line-mode))
 
         (global-font-lock-mode 1)
         (menu-bar-mode -1)
@@ -95,6 +109,18 @@ in
           (require 'org-habit)
           (setq org-log-into-drawer t))
 
+        (use-package org
+          :custom
+          (org-hide-emphasis-markers t)
+          (org-pretty-entities t))
+        
+        (use-package org-appear
+          :hook (org-mode . org-appear-mode)
+          :custom
+          (org-appear-autoemphasis t)
+          (org-appear-autolinks t)
+          (org-appear-autosubmarkers t))
+
         (with-eval-after-load 'org-habit
           (setq org-habit-show-habits-only-for-today nil))
 
@@ -108,11 +134,23 @@ in
         (require 'org-id)
         (setq org-id-link-to-org-use-id 'use-existing)
 
-        (require 'telega)
-        (telega-notifications-mode 1)
-        (setq telega-use-images t)
-
-        (require 'soloist-panel)
+        (use-package olivetti
+          :hook (text-mode . olivetti-mode)
+          :custom
+          (olivetti-body-width 90)) 
+        
+                (require 'telega)
+                (telega-notifications-mode 1)
+                (setq telega-use-images t)
+        
+                (require 'soloist-panel)
+        
+        (use-package evil-org
+          :after (evil org)
+          :hook (org-mode . evil-org-mode)
+          :config
+          (require 'evil-org-agenda)
+          (evil-org-agenda-set-keys))
 
         (setq evil-want-integration t)
         (setq evil-want-keybinding nil)
