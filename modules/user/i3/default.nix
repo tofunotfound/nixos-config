@@ -91,9 +91,10 @@ in
               "${mod}+s" = run "bash -c 'maim -s -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
               "${mod}+Shift+s" = run "bash -c 'maim -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
 
-              "${mod}+z" = run "warpd --grid";
-              "${mod}+x" = run "warpd --normal";
-              "${mod}+c" = run "warpd --hint2";
+              "${mod}+c" = run "warpd --normal";
+              "${mod}+g" = run "warpd --grid";
+              "${mod}+x" = run "warpd --hint";
+              "${mod}+Shift+x" = run "warpd --hint2";
 
               "${mod}+Ctrl+h" = "resize shrink width 10 px or 10 ppt";
               "${mod}+Ctrl+j" = "resize shrink height 10 px or 10 ppt";
