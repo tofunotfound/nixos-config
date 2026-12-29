@@ -26,7 +26,7 @@ in
 
         xkb = {
           layout = "us,ru";
-          options = "grp:win_space_toggle,caps:escape,altwin:prtsc_rwin";
+          options = "grp:win_space_toggle";
         };
       };
     };

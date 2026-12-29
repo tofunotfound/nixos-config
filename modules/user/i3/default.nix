@@ -1,6 +1,5 @@
 {
   config,
-  osConfig,
   lib,
   pkgs,
   ...
@@ -66,57 +65,58 @@ in
               "${mod}+Shift+9" = "move container to workspace number 9";
               "${mod}+Shift+0" = "move container to workspace number 10";
 
-              "${mod}+Return" = run "emacsclient -c -a 'emacs' -e '(vterm t)'";
+              "${mod}+e" = run "emacsclient -c -e '(dashboard-open)'";
+              "${mod}+Return" = run "emacsclient -c -e '(vterm t)'";
+
               "${mod}+Shift+Return" = run "st";
 
               "${mod}+q" = "kill";
+              "${mod}+f" = "fullscreen toggle";
+
               "${mod}+n" = "split v";
               "${mod}+m" = "split h";
-              "${mod}+period" = "fullscreen toggle";
+
               "${mod}+y" = "layout stacking";
               "${mod}+u" = "layout toggle split";
               "${mod}+i" = "layout tabbed";
-              "${mod}+f" = "floating toggle";
 
               "${mod}+Shift+r" = "restart";
               "${mod}+Shift+e" = run "i3-nagbar -t \"Warning\" -m \"EXIT??\" -B \"Yes\" \"i3-msg exit\"";
 
-              "${mod} + comma" = run "rofi -show drun";
-              "${mod} + o" = run "~/.config/rofi/scripts/calendar";
-              "${mod} + b" = run "FORCE_BATTERY=1 ~/.config/dunst/scripts/battery";
+              "${mod}+comma" = run "rofi -show drun";
 
-              "Print" =
-                run "bash -c 'maim -s -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
-              "Shift+Print" =
-                run "bash -c 'maim -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
+              "${mod}+o" = run "~/.config/rofi/scripts/calendar";
+              "${mod}+b" = run "FORCE_BATTERY=1 ~/.config/dunst/scripts/battery";
 
-              "${mod}+x" = run "warpd --hint2";
-              "${mod}+c" = run "warpd --normal";
-              "${mod}+g" = run "warpd --grid";
+              "${mod}+s" = run "bash -c 'maim -s -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
+              "${mod}+Shift+s" = run "bash -c 'maim -u | tee ~/media/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png'";
 
-              "XF86AudioRaiseVolume" =
-                run "wpctl set-volume @DEFAULT_SINK@ 5%+ && ~/.config/dunst/scripts/volume";
-              "XF86AudioLowerVolume" =
-                run "wpctl set-volume @DEFAULT_SINK@ 5%- && ~/.config/dunst/scripts/volume";
-              "XF86AudioMute" = run "wpctl set-mute @DEFAULT_SINK@ toggle && ~/.config/dunst/scripts/volume";
-              "XF86AudioMicMute" = run "wpctl set-mute @DEFAULT_SOURCE@ toggle";
+              "${mod}+z" = run "warpd --grid";
+              "${mod}+x" = run "warpd --normal";
+              "${mod}+c" = run "warpd --hint2";
 
-              "XF86MonBrightnessUp" = run "brightnessctl set +5% && ~/.config/dunst/scripts/brightness";
-              "XF86MonBrightnessDown" = run "brightnessctl set 5%- && ~/.config/dunst/scripts/brightness";
-              "XF86Display" =
-                run ''sh -c '[ "$(brightnessctl get)" -gt 0 ] && brightnessctl get > /tmp/brightness_back && brightnessctl set 0 || brightnessctl set "$(cat /tmp/brightness_back)"' && ~/.config/dunst/scripts/brightness'';
-
-              "XF86AudioNext" = run "playerctl next";
-              "XF86AudioPrev" = run "playerctl previous";
-              "XF86AudioPlay" = run "playerctl play-pause";
-            };
-
-            keybindings = {
               "${mod}+Ctrl+h" = "resize shrink width 10 px or 10 ppt";
               "${mod}+Ctrl+j" = "resize shrink height 10 px or 10 ppt";
               "${mod}+Ctrl+k" = "resize grow height 10 px or 10 ppt";
               "${mod}+Ctrl+l" = "resize grow width 10 px or 10 ppt";
 
+              "XF86AudioRaiseVolume" = run "wpctl set-volume @DEFAULT_SINK@ 5%+ && ~/.config/dunst/scripts/volume";
+              "XF86AudioLowerVolume" = run "wpctl set-volume @DEFAULT_SINK@ 5%- && ~/.config/dunst/scripts/volume";
+              "XF86AudioMute" = run "wpctl set-mute @DEFAULT_SINK@ toggle && ~/.config/dunst/scripts/volume";
+              "XF86AudioMicMute" = run "wpctl set-mute @DEFAULT_SOURCE@ toggle";
+
+              "XF86MonBrightnessUp" = run "brightnessctl set +5% && ~/.config/dunst/scripts/brightness";
+              "XF86MonBrightnessDown" = run "brightnessctl set 5%- && ~/.config/dunst/scripts/brightness";
+              "XF86Display" = run ''sh -c '[ "$(brightnessctl get)" -gt 0 ] && brightnessctl get > /tmp/brightness_back && brightnessctl set 0 || brightnessctl set "$(cat /tmp/brightness_back)"' && ~/.config/dunst/scripts/brightness'';
+
+              "XF86AudioNext" = run "playerctl next";
+              "XF86AudioPrev" = run "playerctl previous";
+              "XF86AudioPlay" = run "playerctl play-pause";
+
+              #"${mod}+f" = "floating toggle";
+            };
+
+            keybindings = {
               "${mod}+p" = ''mode "audio"'';
             };
 
@@ -126,6 +126,7 @@ in
                 "j" = run "wpctl set-volume @DEFAULT_SINK@ 5%- && ~/.config/dunst/scripts/volume";
                 "k" = run "wpctl set-volume @DEFAULT_SINK@ 5%+ && ~/.config/dunst/scripts/volume";
                 "l" = run "playerctl next && ~/.config/dunst/scripts/volume";
+                "m" = run "wpctl set-mute @DEFAULT_SINK@ toggle && ~/.config/dunst/scripts/volume && ~/.config/dunst/scripts/volume";
                 "space" = run "playerctl play-pause && ~/.config/dunst/scripts/volume";
 
                 "Escape" = ''mode "default"'';
