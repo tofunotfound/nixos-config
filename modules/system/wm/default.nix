@@ -1,6 +1,5 @@
 {
   config,
-  osConfig,
   lib,
   pkgs,
   ...
@@ -23,15 +22,21 @@ in
       xserver.enable = lib.mkDefault true;
     };
 
-    home-manager.users.tofu.userSettings = {
-      i3.enable = lib.mkDefault true;
-      polybar.enable = lib.mkDefault true;
+    home-manager.users.${cfg.user} = {
+      userSettings = {
+        i3.enable = lib.mkDefault true;
+        polybar.enable = lib.mkDefault true;
+  
+        rofi.enable = lib.mkDefault true;
+        dunst.enable = lib.mkDefault true;
+        unclutter.enable = lib.mkDefault true;
+      };
 
-      rofi.enable = lib.mkDefault true;
-
-      warpd.enable = true;
-      dunst.enable = lib.mkDefault true;
-      unclutter.enable = lib.mkDefault true;
+      home.packages = with pkgs; [
+        warpd
+        playerctl
+        maim
+      ];
     };
   };
 }

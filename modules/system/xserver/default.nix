@@ -10,10 +10,13 @@ let
 in
 
 {
-  options.systemSettings.xserver.enable = lib.mkEnableOption "enable xserver";
-  options.systemSettings.xserver.dpi = lib.mkOption {
-    type = lib.types.int;
-    default = 96;
+  options.systemSettings.xserver = {
+    enable = lib.mkEnableOption "enable xserver";
+
+    dpi = lib.mkOption {
+      type = lib.types.int;
+      default = 96;
+    };
   };
 
   config = lib.mkIf cfg.enable {

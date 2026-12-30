@@ -1,12 +1,12 @@
 {
   outputs = {
-      self,
-      nixpkgs,
-      nixos-hardware,
-      home-manager,
-      stylix,
-      ...
-    }@inputs:
+    self,
+    nixpkgs,
+    nixos-hardware,
+    home-manager,
+    stylix,
+    ...
+  }@inputs:
 
     let
       commonModules = [

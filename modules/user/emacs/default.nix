@@ -36,6 +36,8 @@ in
           orderless
           olivetti
 
+          dired-preview
+          
           avy
 
           org-appear
@@ -85,8 +87,7 @@ in
           :bind ("C-x g" . magit-status))
 
         (global-visual-line-mode 1)
-        (global-visual-line-mode 1)
-        (setq display-line-numbers-type 'visual)
+        (setq display-line-numbers-type t)
         (global-display-line-numbers-mode 1)
 
         (use-package dashboard
@@ -108,11 +109,6 @@ in
           (add-to-list 'org-modules 'org-habit)
           (require 'org-habit)
           (setq org-log-into-drawer t))
-
-        (use-package org
-          :custom
-          (org-hide-emphasis-markers t)
-          (org-pretty-entities t))
         
         (use-package org-appear
           :hook (org-mode . org-appear-mode)
@@ -139,12 +135,19 @@ in
           :custom
           (olivetti-body-width 90)) 
         
-                (require 'telega)
-                (telega-notifications-mode 1)
-                (setq telega-use-images t)
+        (require 'telega)
+        (telega-notifications-mode 1)
+        (setq telega-use-images t)
         
-                (require 'soloist-panel)
-        
+        (require 'soloist-panel)
+
+        (use-package dired-preview
+          :ensure t
+          :hook (dired-mode . dired-preview-mode)
+          :custom
+          (dired-preview-delay 0.1)
+          (dired-preview-max-size (expt 2 20)))
+          
         (use-package evil-org
           :after (evil org)
           :hook (org-mode . evil-org-mode)

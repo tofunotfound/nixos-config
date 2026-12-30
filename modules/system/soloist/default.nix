@@ -5,7 +5,19 @@ let
 in
 
 {
-  options.systemSettings.soloist.enable = lib.mkEnableOption "enable Spotify Soloist";
+  options.systemSettings.soloist = {
+    enable = lib.mkEnableOption "enable Spotify Soloist";
+
+    name = lib.mkOption {
+      type = lib.types.str;
+      default = config.networking.hostName;
+    };
+
+    address = lib.mkOption {
+      type = lib.types.str;
+      default = "127.0.0.1:33333";
+    };
+  };
 
   config = lib.mkIf cfg.enable {
     services.soloist = {
@@ -14,8 +26,8 @@ in
 
       initialVolume = 100;
 
-      deviceName = config.networking.hostName;
-      websocketAddress = "127.0.0.1:35755";
+      deviceName = cfg.name;
+      websocketAddress = cfg.address;
     };
   };
 }

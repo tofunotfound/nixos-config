@@ -10,15 +10,16 @@ let
 in
 
 {
-  options.userSettings.rofi.enable = lib.mkEnableOption "enable rofi";
-  options.userSettings.rofi.dpi = lib.mkOption {
-    type = lib.types.int;
-    default = 196;
+  options.userSettings.rofi = {
+    enable = lib.mkEnableOption "enable rofi";
+
+    dpi = lib.mkOption {
+      type = lib.types.int;
+      default = 196;
+    };
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ pkgs.util-linux ];
-
     programs.rofi = {
       enable = true;
 

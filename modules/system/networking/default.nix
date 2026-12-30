@@ -5,11 +5,15 @@ let
 in
 
 {
-  options.systemSettings.hostname = lib.mkOption {
-    type = lib.types.str;
-  };
-  options.systemSettings.networkmanager.enable = lib.mkEnableOption "enable networking settings";
+  options.systemSettings = {
+    hostname = lib.mkOption {
+      type = lib.types.str;
+    };
 
+    networkmanager.enable = lib.mkEnableOption "enable networking manager";
+    firewall.enable = lib.mkEnableOption "enable firewall settings";
+  };
+  
   config = {
     networking = {
       hostName = cfg.hostname;
@@ -18,7 +22,7 @@ in
         enable = true;
       };
 
-      firewall = {
+      firewall = lib.mkIf cfg.networkmanager.enable {
       };
     };
   };

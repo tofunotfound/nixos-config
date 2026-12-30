@@ -15,22 +15,19 @@
         apps.enable = true;
         extraApps.enable = true;
       };
+
       xdg.enable = true;
 
-      # programs
-      browser = "firefox";
-
+      # editor
       emacs.enable = true;
       nvim.enable = true;
 
-      git.enable = true;
-
-      syncthing.enable = true;
-
+      # programs
+      browser = "firefox";
       mpv.enable = true;
-
+      git.enable = true;
+      syncthing.enable = true;
       discord.enable = true;
-
       opencode.enable = true;
 
       # theme

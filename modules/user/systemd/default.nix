@@ -9,7 +9,7 @@
 
     systemd.user.services.mute-led = {
       Unit = {
-        Description = "Sync mute LED with audio state";
+        Description = "sync mute LED with audio state";
       };
 
       Service = {

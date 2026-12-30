@@ -94,7 +94,7 @@ in
               "${mod}+c" = run "warpd --normal";
               "${mod}+g" = run "warpd --grid";
               "${mod}+x" = run "warpd --hint";
-              "${mod}+Shift+x" = run "warpd --hint2";
+              "${mod}+z" = run "warpd --hint2";
 
               "${mod}+Ctrl+h" = "resize shrink width 10 px or 10 ppt";
               "${mod}+Ctrl+j" = "resize shrink height 10 px or 10 ppt";

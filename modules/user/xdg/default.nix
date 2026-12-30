@@ -19,10 +19,10 @@ in
       pictures = "${config.home.homeDirectory}/media/pictures";
       download = "${config.home.homeDirectory}/downloads";
       publicShare = "${config.home.homeDirectory}/sync";
+      projects = "${config.home.homeDirectory}/projects";
       documents = null;
       desktop = null;
       templates = null;
-      projects = null;
 
       extraConfig = {
         XDG_SCREENSHOT_DIR = "${config.home.homeDirectory}/media/screenshots";

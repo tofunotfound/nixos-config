@@ -25,6 +25,7 @@ in
     (lib.mkIf cfg.apps.enable {
       home.packages = with pkgs; [
         wget
+        ripgrep
       ];
 
       userSettings = {

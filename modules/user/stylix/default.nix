@@ -9,8 +9,6 @@ in
 
   config = lib.mkIf cfg.enable {
     stylix = {
-      polarity = "dark";
-
       targets = {
         firefox = {
           profileNames = [ "default" ];

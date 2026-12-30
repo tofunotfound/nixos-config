@@ -8,18 +8,28 @@
       hostname = "nixos";
 
       # hardware
-      networkmanager.enable = true;
-      bluetooth.enable = true;
       pipewire.enable = true;
+      bluetooth.enable = true;
       fstrim.enable = true;
       zram.enable = true;
       brightnessctl.enable = true;
 
+      # networking
+      networkmanager.enable = true;
+      firewall = {
+        enable = true;
+      };
+
       # software
       ly.enable = true;
-      tmux.enable = true;
       torrent.enable = true;
       steam.enable = true;
+      soloit = {
+        enable = true;
+
+        name = "nixos";
+        address = "0.0.0.0:0";
+      };
 
       # display server
       xserver.dpi = 96;

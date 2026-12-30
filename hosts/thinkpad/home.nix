@@ -9,32 +9,30 @@
 
       # setup
       st.enable = true;
-      kitty.enable = true;
       shell = {
         enable = true;
         apps.enable = true;
         extraApps.enable = true;
       };
+
       xdg.enable = true;
+
+      # editor
+      emacs.enable = true;
 
       # programs
       browser = "firefox";
-
-      emacs.enable = true;
-      nvim.enable = true;
-
-      git.enable = true;
-
-      syncthing.enable = true;
-
       mpv.enable = true;
-
-      discord.enable = true;
-
+      git.enable = true;
+      syncthing.enable = true;
+      discord.enable = false;
       opencode.enable = true;
 
       # theme
-      stylix.enable = true;
+      sthylix.enable = true;
+
+      # wm
+      rofi.dpi = 196;
     };
   };
 }
