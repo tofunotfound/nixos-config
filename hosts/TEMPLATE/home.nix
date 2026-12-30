@@ -31,7 +31,7 @@
       opencode.enable = true;
 
       # theme
-      sthylix.enable = true;
+      stylix.enable = true;
 
       # wm
       rofi.dpi = 196;

@@ -24,7 +24,7 @@
       ly.enable = true;
       torrent.enable = true;
       steam.enable = true;
-      soloit = {
+      soloist = {
         enable = true;
 
         name = "nixos";

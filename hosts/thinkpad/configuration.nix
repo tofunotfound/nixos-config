@@ -23,7 +23,7 @@
       # software
       ly.enable = true;
       torrent.enable = true;
-      soloit = {
+      soloist = {
         enable = true;
       };
 
