@@ -23,6 +23,10 @@ in
       };
 
       firewall = lib.mkIf cfg.networkmanager.enable {
+        allowedTCPPorts = [
+        ];
+        allowedUDPPorts = [
+        ];
       };
     };
   };
