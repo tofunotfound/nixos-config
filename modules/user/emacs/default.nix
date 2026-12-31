@@ -18,7 +18,6 @@ in
     package = lib.mkOption {
       type = lib.types.str;
       default = "emacs";
-
     };
 
     telega.enable = lib.mkEnableOption "enable telega.el";

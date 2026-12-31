@@ -22,9 +22,9 @@
 
       # software
       ly.enable = true;
-      torrent.enable = true;
+      torrent.enable = false;
       soloist = {
-        enable = true;
+        enable = false;
       };
 
       steam.enable = false;

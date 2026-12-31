@@ -10,8 +10,6 @@
 
     let
       commonModules = [
-        { _module.args = { inherit inputs; }; }
-
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix
       ];
@@ -21,6 +19,8 @@
       nixosConfigurations = {
         thinkpad = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
+
           modules = commonModules ++ [
             ./hosts/thinkpad
             nixos-hardware.nixosModules.lenovo-thinkpad-t480
