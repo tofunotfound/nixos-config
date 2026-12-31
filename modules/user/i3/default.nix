@@ -147,6 +147,14 @@ in
                 command = "-merge ~/.Xresources";
                 notification = false;
               }
+              {
+                command = "xinput disable 'Synaptics TM3276-022'";
+                notification = false;
+              }
+              {
+                command = "xinput disable 'TPPS/2 IBM TrackPoint'";
+                notification = false;
+              }
             ];
           };
       };
