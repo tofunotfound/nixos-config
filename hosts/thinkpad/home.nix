@@ -18,7 +18,12 @@
       xdg.enable = true;
 
       # editor
-      emacs.enable = true;
+      emacs = {
+        enable = true;
+        daemon.enable = true;
+
+        telega.enable = true;
+      };
 
       # programs
       browser = "firefox";
